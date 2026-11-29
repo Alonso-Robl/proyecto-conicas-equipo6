@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "visualizacion.html",
+    "href": "visualizacion.html",
+    "title": "Visualización",
+    "section": "",
+    "text": "import numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt\nfrom funciones import matriz_rotacion\n\n\n---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[1], line 1\n----&gt; 1 import numpy as np\n      2 import sympy as sp\n      3 import matplotlib.pyplot as plt\n      4 from funciones import matriz_rotacion\n\nModuleNotFoundError: No module named 'numpy'"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Index",
+    "section": "",
+    "text": "import numpy as np\nimport sympy as sp\n\n\n---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[1], line 1\n----&gt; 1 import numpy as np\n      2 import sympy as sp\n\nModuleNotFoundError: No module named 'numpy'"
+  },
+  {
+    "objectID": "analisis.html",
+    "href": "analisis.html",
+    "title": "Análisis algebraico",
+    "section": "",
+    "text": "import numpy as np\nimport sympy as sp\nfrom funciones import clasificar_conica, angulo_rotacion\n\n\n---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[1], line 1\n----&gt; 1 import numpy as np\n      2 import sympy as sp\n      3 from funciones import clasificar_conica, angulo_rotacion\n\nModuleNotFoundError: No module named 'numpy'"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "conclusiones.html",
+    "href": "conclusiones.html",
+    "title": "Conclusiones",
+    "section": "",
+    "text": "import numpy as np\nimport sympy as sp\n\n\n---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[1], line 1\n----&gt; 1 import numpy as np\n      2 import sympy as sp\n\nModuleNotFoundError: No module named 'numpy'"
+  },
+  {
+    "objectID": "simulacion.html",
+    "href": "simulacion.html",
+    "title": "Simulación de Monte Carlo",
+    "section": "",
+    "text": "import numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt\n\n\n---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[1], line 1\n----&gt; 1 import numpy as np\n      2 import sympy as sp\n      3 import matplotlib.pyplot as plt\n\nModuleNotFoundError: No module named 'numpy'"
+  }
+]

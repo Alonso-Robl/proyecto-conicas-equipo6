@@ -1,0 +1,9 @@
+---
+title: "Conclusiones"
+jupyter: python3
+---
+
+```{python}
+import numpy as np
+import sympy as sp
+```

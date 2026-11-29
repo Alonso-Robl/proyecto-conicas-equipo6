@@ -1,0 +1,8 @@
+/.quarto/
+__pycache__/
+*.quarto_ipynb
+
+**/*.quarto_ipynb
+
+.Rproj.user/
+.Rhistory

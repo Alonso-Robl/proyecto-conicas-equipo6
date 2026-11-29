@@ -1,0 +1,10 @@
+---
+title: "Análisis algebraico"
+jupyter: python3
+---
+
+```{python}
+import numpy as np
+import sympy as sp
+from funciones import clasificar_conica, angulo_rotacion
+```
