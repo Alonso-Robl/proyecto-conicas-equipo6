@@ -7,13 +7,6 @@
     "text": "Code\nimport numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt\nfrom funciones import matriz_rotacion"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Index",
-    "section": "",
-    "text": "Code\nimport numpy as np\nimport sympy as sp"
-  },
-  {
     "objectID": "analisis.html",
     "href": "analisis.html",
     "title": "Análisis algebraico",
