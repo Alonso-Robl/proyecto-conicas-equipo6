@@ -4,21 +4,21 @@
     "href": "visualizacion.html",
     "title": "Visualización",
     "section": "",
-    "text": "import numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt\nfrom funciones import matriz_rotacion"
+    "text": "Code\nimport numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt\nfrom funciones import matriz_rotacion"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Index",
     "section": "",
-    "text": "import numpy as np\nimport sympy as sp"
+    "text": "Code\nimport numpy as np\nimport sympy as sp"
   },
   {
     "objectID": "analisis.html",
     "href": "analisis.html",
     "title": "Análisis algebraico",
     "section": "",
-    "text": "import numpy as np\nimport sympy as sp\nfrom funciones import clasificar_conica, angulo_rotacion"
+    "text": "Code\nimport numpy as np\nimport sympy as sp\nfrom funciones import clasificar_conica, angulo_rotacion"
   },
   {
     "objectID": "about.html",
@@ -32,13 +32,13 @@
     "href": "conclusiones.html",
     "title": "Conclusiones",
     "section": "",
-    "text": "import numpy as np\nimport sympy as sp"
+    "text": "Code\nimport numpy as np\nimport sympy as sp"
   },
   {
     "objectID": "simulacion.html",
     "href": "simulacion.html",
     "title": "Simulación de Monte Carlo",
     "section": "",
-    "text": "import numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt"
+    "text": "Code\nimport numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt"
   }
 ]
