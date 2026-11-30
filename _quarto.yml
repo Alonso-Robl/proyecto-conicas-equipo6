@@ -3,7 +3,7 @@ project:
   output-dir: docs
 
 website:
-  title: "Atlas de cónicas: equipo 1"
+  title: "Atlas de cónicas: equipo 6"
   navbar:
     left:
       - href: index.qmd
