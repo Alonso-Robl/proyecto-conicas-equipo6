@@ -22,7 +22,6 @@ format:
     theme: cosmo
     toc: true
     code-fold: true
-    html-math-method: katex
     
 execute:
   error: true

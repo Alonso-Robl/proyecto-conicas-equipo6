@@ -36,6 +36,7 @@ foco = R @ np.array([h, k + p])
 assert abs(f(*vertice)) < 1e-12                  # el vértice está sobre la parábola
 print(f"θ = {np.degrees(theta):.3f}°")
 ```
+
 ## La cónica y sus elementos
 
 La @fig-parabola muestra la parábola original junto con los ejes rotados $u$ y $v$ y sus elementos: el vértice, el foco, la directriz, el eje de la parábola y el parámetro $p = \tfrac1{20}$.
@@ -75,20 +76,16 @@ Los ejes $u$ y $v$ son los ejes $x$ y $y$ girados $\theta \approx 26.57°$. El e
 
 ## Comprobación con una matriz de rotación
 
-En clase vimos la rotación de ejes con las ecuaciones
-$x = u\cos\theta - v\operatorname{sen}\theta$ y $y = u\operatorname{sen}\theta + v\cos\theta$ (aquí $x' = u$ y $y' = v$).
-Estas ecuaciones son el producto de la matriz de rotación por el vector $(u, v)$:
+En clase vimos la rotación de ejes con las ecuaciones $x = u\cos\theta - v\operatorname{sen}\theta$ y $y = u\operatorname{sen}\theta + v\cos\theta$ (aquí $x' = u$ y $y' = v$). Estas ecuaciones son el producto de la matriz de rotación por el vector $(u, v)$:
 
-$$
-\begin{pmatrix} x \\ y \end{pmatrix}
+$$\begin{pmatrix} x \\ y \end{pmatrix}
 =
 \begin{pmatrix} \cos\theta & -\operatorname{sen}\theta \\ \operatorname{sen}\theta & \cos\theta \end{pmatrix}
 \begin{pmatrix} u \\ v \end{pmatrix}
 =
 \begin{pmatrix} \cos\theta \cdot u + (-\operatorname{sen}\theta)\cdot v \\ \operatorname{sen}\theta \cdot u + \cos\theta \cdot v \end{pmatrix}
 =
-\begin{pmatrix} u\cos\theta - v\operatorname{sen}\theta \\ u\operatorname{sen}\theta + v\cos\theta \end{pmatrix}.
-$$
+\begin{pmatrix} u\cos\theta - v\operatorname{sen}\theta \\ u\operatorname{sen}\theta + v\cos\theta \end{pmatrix}.$$
 
 La primera fila de la matriz, multiplicada por la columna $(u, v)$, da la ecuación de $x$; la segunda fila da la de $y$.
 
@@ -212,8 +209,11 @@ La parábola es la curva de nivel $0$ de la superficie $z = F(x, y)$, donde $F(x
 #| label: fig-3d
 #| fig-cap: "Superficie $z = F(x, y)$, plano $z = 0$ y su intersección: la parábola (línea roja)."
 
-gx = np.linspace(-3, 3, 120)
-gy = np.linspace(-3, 4, 140)
+import base64
+from IPython.display import Markdown
+
+gx = np.linspace(-3, 3, 70)
+gy = np.linspace(-3, 4, 80)
 GX, GY = np.meshgrid(gx, gy)
 GZ = f(GX, GY)
 
@@ -234,7 +234,11 @@ fig3d.update_layout(
     height=600,
     legend=dict(x=0.02, y=0.98),
 )
-fig3d.show()
+
+# La figura interactiva se incrusta en un iframe: así Plotly no interfiere con las fórmulas de la página
+html_3d = fig3d.to_html(full_html=True, include_plotlyjs="cdn")
+b64 = base64.b64encode(html_3d.encode("utf-8")).decode("ascii")
+Markdown(f'<iframe src="data:text/html;base64,{b64}" width="100%" height="650" style="border:0;"></iframe>')
 ```
 
 En la @fig-3d la superficie $z = F(x, y)$ corta al plano $z = 0$ justo a lo largo de la parábola (línea roja). Puedes girar la figura con el mouse para verlo desde distintos ángulos. Los puntos donde la superficie está por debajo del plano son los que cumplen $F(x, y) < 0$, y los que están por encima cumplen $F(x, y) > 0$.
