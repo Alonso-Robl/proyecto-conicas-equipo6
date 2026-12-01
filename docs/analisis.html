@@ -109,8 +109,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -230,7 +244,7 @@ window.Quarto = {
 </header>
 
 
-<div id="e5ad174e" class="cell" data-execution_count="1">
+<div id="8a5e5a73" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -310,7 +324,7 @@ window.Quarto = {
 <section id="pruebas-de-las-funciones" class="level2">
 <h2 class="anchored" data-anchor-id="pruebas-de-las-funciones">Pruebas de las funciones</h2>
 <p>Antes de usar las funciones con nuestra cónica, comprobamos que funcionan con casos cuya respuesta ya conocemos:</p>
-<div id="85d71111" class="cell" data-execution_count="2">
+<div id="2fce8c0f" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># coeficientes: ecuación sencilla que se verifica a mano</span></span>
@@ -348,12 +362,12 @@ window.Quarto = {
 <section id="análisis-de-la-cónica-del-equipo-6" class="level2">
 <h2 class="anchored" data-anchor-id="análisis-de-la-cónica-del-equipo-6">Análisis de la cónica del equipo 6</h2>
 <p>La ecuación asignada es</p>
-<p><span class="math display">\[4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0.\]</span></p>
-<p>El plan es clasificar la cónica, rotar los ejes para eliminar el término <span class="math inline">\(xy\)</span>, completar el cuadrado para obtener la forma canónica y, con ella, calcular los elementos de la curva.</p>
+<p><span class="math display">4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0.</span></p>
+<p>El plan es clasificar la cónica, rotar los ejes para eliminar el término <span class="math inline">xy</span>, completar el cuadrado para obtener la forma canónica y, con ella, calcular los elementos de la curva.</p>
 <section id="coeficientes-y-clasificación" class="level3">
 <h3 class="anchored" data-anchor-id="coeficientes-y-clasificación">Coeficientes y clasificación</h3>
-<p>Comparamos la ecuación con la forma general <span class="math inline">\(Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0\)</span> y extraemos los coeficientes con la función <code>coeficientes</code>.</p>
-<div id="6d9f1c06" class="cell" data-execution_count="3">
+<p>Comparamos la ecuación con la forma general <span class="math inline">Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0</span> y extraemos los coeficientes con la función <code>coeficientes</code>.</p>
+<div id="0c9ef61c" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>conica <span class="op">=</span> <span class="dv">4</span><span class="op">*</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">4</span><span class="op">*</span>x<span class="op">*</span>y <span class="op">+</span> y<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> sp.sqrt(<span class="dv">5</span>)<span class="op">*</span>x <span class="op">-</span> <span class="dv">1</span></span>
@@ -370,21 +384,21 @@ Discriminante B² - 4AC = 0
 Tipo de cónica: parábola</code></pre>
 </div>
 </div>
-<p>Los coeficientes son <span class="math inline">\(A = 4\)</span>, <span class="math inline">\(B = 4\)</span>, <span class="math inline">\(C = 1\)</span>, <span class="math inline">\(D = \sqrt{5}\)</span>, <span class="math inline">\(E = 0\)</span> y <span class="math inline">\(F = -1\)</span>. El discriminante es</p>
-<p><span class="math display">\[B^2 - 4AC = 16 - 16 = 0,\]</span></p>
-<p>y como es igual a cero, la cónica es una <strong>parábola</strong>. Esto se nota también en que la parte cuadrática es un cuadrado perfecto: <span class="math inline">\(4x^2 + 4xy + y^2 = (2x + y)^2\)</span>.</p>
+<p>Los coeficientes son <span class="math inline">A = 4</span>, <span class="math inline">B = 4</span>, <span class="math inline">C = 1</span>, <span class="math inline">D = \sqrt{5}</span>, <span class="math inline">E = 0</span> y <span class="math inline">F = -1</span>. El discriminante es</p>
+<p><span class="math display">B^2 - 4AC = 16 - 16 = 0,</span></p>
+<p>y como es igual a cero, la cónica es una <strong>parábola</strong>. Esto se nota también en que la parte cuadrática es un cuadrado perfecto: <span class="math inline">4x^2 + 4xy + y^2 = (2x + y)^2</span>.</p>
 </section>
 <section id="ángulo-de-rotación" class="level3">
 <h3 class="anchored" data-anchor-id="ángulo-de-rotación">Ángulo de rotación</h3>
-<p>Para eliminar el término <span class="math inline">\(xy\)</span> hay tres casos:</p>
+<p>Para eliminar el término <span class="math inline">xy</span> hay tres casos:</p>
 <ul>
-<li>Si <span class="math inline">\(B = 0\)</span>, no hace falta rotar (<span class="math inline">\(\theta = 0\)</span>).</li>
-<li>Si <span class="math inline">\(A = C\)</span>, la tangente de <span class="math inline">\(2\theta\)</span> no está definida, así que <span class="math inline">\(2\theta = 90°\)</span> y <span class="math inline">\(\theta = 45°\)</span>.</li>
-<li>Si <span class="math inline">\(A \neq C\)</span>, se usa <span class="math inline">\(\tan 2\theta = \dfrac{B}{A - C}\)</span>.</li>
+<li>Si <span class="math inline">B = 0</span>, no hace falta rotar (<span class="math inline">\theta = 0</span>).</li>
+<li>Si <span class="math inline">A = C</span>, la tangente de <span class="math inline">2\theta</span> no está definida, así que <span class="math inline">2\theta = 90°</span> y <span class="math inline">\theta = 45°</span>.</li>
+<li>Si <span class="math inline">A \neq C</span>, se usa <span class="math inline">\tan 2\theta = \dfrac{B}{A - C}</span>.</li>
 </ul>
-<p>En nuestra cónica <span class="math inline">\(B = 4 \neq 0\)</span> y <span class="math inline">\(A = 4 \neq C = 1\)</span>, así que estamos en el <strong>tercer caso</strong>:</p>
-<p><span class="math display">\[\tan 2\theta = \frac{4}{4 - 1} = \frac{4}{3} \quad\Longrightarrow\quad \theta = \frac{1}{2}\arctan\frac{4}{3}.\]</span></p>
-<div id="44417706" class="cell" data-execution_count="4">
+<p>En nuestra cónica <span class="math inline">B = 4 \neq 0</span> y <span class="math inline">A = 4 \neq C = 1</span>, así que estamos en el <strong>tercer caso</strong>:</p>
+<p><span class="math display">\tan 2\theta = \frac{4}{4 - 1} = \frac{4}{3} \quad\Longrightarrow\quad \theta = \frac{1}{2}\arctan\frac{4}{3}.</span></p>
+<div id="93051aee" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> angulo_rotacion(A, B, C)</span>
@@ -394,8 +408,8 @@ Tipo de cónica: parábola</code></pre>
 <pre><code>(atan(4/3)/2, 26.565)</code></pre>
 </div>
 </div>
-<p>El ángulo es <span class="math inline">\(\theta = \tfrac12\arctan\tfrac43 \approx 26.565°\)</span>. Para usar la rotación necesitamos <span class="math inline">\(\cos\theta\)</span> y <span class="math inline">\(\operatorname{sen}\theta\)</span> exactos. SymPy no simplifica <code>cos(atan(4/3)/2)</code> directamente, así que usamos las fórmulas del ángulo medio. Como <span class="math inline">\(\theta\)</span> está entre <span class="math inline">\(0°\)</span> y <span class="math inline">\(90°\)</span>, tomamos las raíces positivas.</p>
-<div id="aceba265" class="cell" data-execution_count="5">
+<p>El ángulo es <span class="math inline">\theta = \tfrac12\arctan\tfrac43 \approx 26.565°</span>. Para usar la rotación necesitamos <span class="math inline">\cos\theta</span> y <span class="math inline">\operatorname{sen}\theta</span> exactos. SymPy no simplifica <code>cos(atan(4/3)/2)</code> directamente, así que usamos las fórmulas del ángulo medio. Como <span class="math inline">\theta</span> está entre <span class="math inline">0°</span> y <span class="math inline">90°</span>, tomamos las raíces positivas.</p>
+<div id="a02566c2" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.simplify(sp.sqrt((<span class="dv">1</span> <span class="op">+</span> sp.cos(<span class="dv">2</span><span class="op">*</span>theta)) <span class="op">/</span> <span class="dv">2</span>))</span>
@@ -408,14 +422,14 @@ Tipo de cónica: parábola</code></pre>
 <pre><code>(2*sqrt(5)/5, sqrt(5)/5)</code></pre>
 </div>
 </div>
-<p>Resulta <span class="math inline">\(\cos\theta = \tfrac{2\sqrt5}{5}\)</span> y <span class="math inline">\(\operatorname{sen}\theta = \tfrac{\sqrt5}{5}\)</span>, por lo que <span class="math inline">\(\tan\theta = \tfrac12\)</span>.</p>
+<p>Resulta <span class="math inline">\cos\theta = \tfrac{2\sqrt5}{5}</span> y <span class="math inline">\operatorname{sen}\theta = \tfrac{\sqrt5}{5}</span>, por lo que <span class="math inline">\tan\theta = \tfrac12</span>.</p>
 </section>
 <section id="rotación-de-los-ejes" class="level3">
 <h3 class="anchored" data-anchor-id="rotación-de-los-ejes">Rotación de los ejes</h3>
 <p>Las ecuaciones de rotación son</p>
-<p><span class="math display">\[x = u\cos\theta - v\operatorname{sen}\theta = \frac{2u - v}{\sqrt5}, \qquad y = u\operatorname{sen}\theta + v\cos\theta = \frac{u + 2v}{\sqrt5}.\]</span></p>
+<p><span class="math display">x = u\cos\theta - v\operatorname{sen}\theta = \frac{2u - v}{\sqrt5}, \qquad y = u\operatorname{sen}\theta + v\cos\theta = \frac{u + 2v}{\sqrt5}.</span></p>
 <p>Sustituimos en la ecuación original y expandimos:</p>
-<div id="b5bad6d8" class="cell" data-execution_count="6">
+<div id="dc8f2b0e" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> sp.Matrix([[c, <span class="op">-</span>s], [s, c]])</span>
@@ -425,17 +439,17 @@ Tipo de cónica: parábola</code></pre>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>sp.Eq(ec_uv, <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
-<p><span class="math inline">\(\displaystyle 5 u^{2} + 2 u - v - 1 = 0\)</span></p>
+<p><span class="math inline">\displaystyle 5 u^{2} + 2 u - v - 1 = 0</span></p>
 </div>
 </div>
 <p>La ecuación en los ejes girados es</p>
-<p><span class="math display">\[5u^2 + 2u - v - 1 = 0.\]</span></p>
-<p>Desapareció el término <span class="math inline">\(uv\)</span> y tampoco hay término <span class="math inline">\(v^2\)</span>, como corresponde a una parábola.</p>
+<p><span class="math display">5u^2 + 2u - v - 1 = 0.</span></p>
+<p>Desapareció el término <span class="math inline">uv</span> y tampoco hay término <span class="math inline">v^2</span>, como corresponde a una parábola.</p>
 </section>
 <section id="forma-canónica" class="level3">
 <h3 class="anchored" data-anchor-id="forma-canónica">Forma canónica</h3>
-<p>Despejamos <span class="math inline">\(v\)</span> y completamos el cuadrado en <span class="math inline">\(u\)</span>:</p>
-<div id="da1d2c58" class="cell" data-execution_count="7">
+<p>Despejamos <span class="math inline">v</span> y completamos el cuadrado en <span class="math inline">u</span>:</p>
+<div id="ddaeaf16" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>v_sol <span class="op">=</span> sp.solve(sp.Eq(ec_uv, <span class="dv">0</span>), v)[<span class="dv">0</span>]            <span class="co"># v = 5u² + 2u − 1</span></span>
@@ -451,14 +465,14 @@ Tipo de cónica: parábola</code></pre>
 <pre><code>(5*u**2 + 2*u - 1, (-1/5, -6/5, 1/20))</code></pre>
 </div>
 </div>
-<p>Con <span class="math inline">\(h = -\tfrac15\)</span>, <span class="math inline">\(k = -\tfrac65\)</span> y <span class="math inline">\(p = \tfrac1{20}\)</span>, la ecuación queda en la forma canónica</p>
-<p><span class="math display">\[\left(u + \frac15\right)^2 = \frac15\left(v + \frac65\right), \qquad\text{es decir,}\qquad (u - h)^2 = 4p\,(v - k).\]</span></p>
-<p>Como el coeficiente de <span class="math inline">\(u^2\)</span> es positivo, la parábola abre hacia el sentido positivo del eje <span class="math inline">\(v\)</span>.</p>
+<p>Con <span class="math inline">h = -\tfrac15</span>, <span class="math inline">k = -\tfrac65</span> y <span class="math inline">p = \tfrac1{20}</span>, la ecuación queda en la forma canónica</p>
+<p><span class="math display">\left(u + \frac15\right)^2 = \frac15\left(v + \frac65\right), \qquad\text{es decir,}\qquad (u - h)^2 = 4p\,(v - k).</span></p>
+<p>Como el coeficiente de <span class="math inline">u^2</span> es positivo, la parábola abre hacia el sentido positivo del eje <span class="math inline">v</span>.</p>
 </section>
 <section id="elementos-de-la-parábola" class="level3">
 <h3 class="anchored" data-anchor-id="elementos-de-la-parábola">Elementos de la parábola</h3>
-<p>Calculamos los elementos en el sistema <span class="math inline">\((u, v)\)</span> y los regresamos al sistema original con la matriz de rotación.</p>
-<div id="3d4f0924" class="cell" data-execution_count="8">
+<p>Calculamos los elementos en el sistema <span class="math inline">(u, v)</span> y los regresamos al sistema original con la matriz de rotación.</p>
+<div id="eaacf6f7" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>foco_uv <span class="op">=</span> (h, k <span class="op">+</span> p)</span>
@@ -493,43 +507,43 @@ Tipo de cónica: parábola</code></pre>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Elemento</th>
-<th style="text-align: center;">En <span class="math inline">\((u, v)\)</span></th>
-<th style="text-align: center;">En <span class="math inline">\((x, y)\)</span></th>
+<th style="text-align: center;">En <span class="math inline">(u, v)</span></th>
+<th style="text-align: center;">En <span class="math inline">(x, y)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Vértice</td>
-<td style="text-align: center;"><span class="math inline">\(\left(-\tfrac15,\ -\tfrac65\right)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\left(\tfrac{4\sqrt5}{25},\ -\tfrac{13\sqrt5}{25}\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\left(-\tfrac15,\ -\tfrac65\right)</span></td>
+<td style="text-align: center;"><span class="math inline">\left(\tfrac{4\sqrt5}{25},\ -\tfrac{13\sqrt5}{25}\right)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Foco</td>
-<td style="text-align: center;"><span class="math inline">\(\left(-\tfrac15,\ -\tfrac{23}{20}\right)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\left(\tfrac{3\sqrt5}{20},\ -\tfrac{\sqrt5}{2}\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\left(-\tfrac15,\ -\tfrac{23}{20}\right)</span></td>
+<td style="text-align: center;"><span class="math inline">\left(\tfrac{3\sqrt5}{20},\ -\tfrac{\sqrt5}{2}\right)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Directriz</td>
-<td style="text-align: center;"><span class="math inline">\(v = -\tfrac54\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(x - 2y = \tfrac{5\sqrt5}{4}\)</span></td>
+<td style="text-align: center;"><span class="math inline">v = -\tfrac54</span></td>
+<td style="text-align: center;"><span class="math inline">x - 2y = \tfrac{5\sqrt5}{4}</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Eje de simetría</td>
-<td style="text-align: center;"><span class="math inline">\(u = -\tfrac15\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(2x + y = -\tfrac{\sqrt5}{5}\)</span></td>
+<td style="text-align: center;"><span class="math inline">u = -\tfrac15</span></td>
+<td style="text-align: center;"><span class="math inline">2x + y = -\tfrac{\sqrt5}{5}</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Parámetro</td>
-<td style="text-align: center;"><span class="math inline">\(p = \tfrac1{20}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(p = \tfrac1{20}\)</span></td>
+<td style="text-align: center;"><span class="math inline">p = \tfrac1{20}</span></td>
+<td style="text-align: center;"><span class="math inline">p = \tfrac1{20}</span></td>
 </tr>
 </tbody>
 </table>
-<p>El vértice y el foco están muy cerca porque <span class="math inline">\(p = \tfrac1{20}\)</span> es pequeño: la parábola es angosta.</p>
+<p>El vértice y el foco están muy cerca porque <span class="math inline">p = \tfrac1{20}</span> es pequeño: la parábola es angosta.</p>
 <section id="comprobaciones" class="level4">
 <h4 class="anchored" data-anchor-id="comprobaciones">Comprobaciones</h4>
 <p>Verificamos dos propiedades: el vértice debe cumplir la ecuación original, y cualquier punto de la parábola debe estar a la misma distancia del foco que de la directriz.</p>
-<div id="5ffc2488" class="cell" data-execution_count="9">
+<div id="ec956499" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># El vértice está sobre la parábola original</span></span>
@@ -552,7 +566,7 @@ Tipo de cónica: parábola</code></pre>
 </section>
 <section id="resumen" class="level2">
 <h2 class="anchored" data-anchor-id="resumen">Resumen</h2>
-<p>La cónica <span class="math inline">\(4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0\)</span> es una <strong>parábola</strong> (discriminante <span class="math inline">\(0\)</span>). Al rotar los ejes un ángulo <span class="math inline">\(\theta = \tfrac12\arctan\tfrac43 \approx 26.57°\)</span> obtenemos <span class="math inline">\((u + \tfrac15)^2 = \tfrac15\,(v + \tfrac65)\)</span>, con vértice en <span class="math inline">\(\left(\tfrac{4\sqrt5}{25},\,-\tfrac{13\sqrt5}{25}\right)\)</span> y foco en <span class="math inline">\(\left(\tfrac{3\sqrt5}{20},\,-\tfrac{\sqrt5}{2}\right)\)</span> en el sistema original.</p>
+<p>La cónica <span class="math inline">4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0</span> es una <strong>parábola</strong> (discriminante <span class="math inline">0</span>). Al rotar los ejes un ángulo <span class="math inline">\theta = \tfrac12\arctan\tfrac43 \approx 26.57°</span> obtenemos <span class="math inline">(u + \tfrac15)^2 = \tfrac15\,(v + \tfrac65)</span>, con vértice en <span class="math inline">\left(\tfrac{4\sqrt5}{25},\,-\tfrac{13\sqrt5}{25}\right)</span> y foco en <span class="math inline">\left(\tfrac{3\sqrt5}{20},\,-\tfrac{\sqrt5}{2}\right)</span> en el sistema original.</p>
 
 
 </section>
