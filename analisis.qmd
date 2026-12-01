@@ -53,24 +53,153 @@ print("✅ Todas las pruebas pasan")
 
 ## Análisis de la cónica del equipo 6
 
-La ecuación asignada es $4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0$.
+La ecuación asignada es
+
+$$4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0.$$
+
+El plan es clasificar la cónica, rotar los ejes para eliminar el término $xy$, completar el cuadrado para obtener la forma canónica y, con ella, calcular los elementos de la curva.
 
 ### Coeficientes y clasificación
 
-(aquí va el código del Paso 3.1 y tu explicación)
+Comparamos la ecuación con la forma general $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ y extraemos los coeficientes con la función `coeficientes`.
+
+```{python}
+conica = 4*x**2 + 4*x*y + y**2 + sp.sqrt(5)*x - 1
+A, B, C, D, E, F = coeficientes(conica)
+tipo = clasificar_conica(A, B, C)
+
+print(f"A = {A}, B = {B}, C = {C}, D = {D}, E = {E}, F = {F}")
+print("Discriminante B² - 4AC =", B**2 - 4*A*C)
+print("Tipo de cónica:", tipo)
+```
+
+Los coeficientes son $A = 4$, $B = 4$, $C = 1$, $D = \sqrt{5}$, $E = 0$ y $F = -1$. El discriminante es
+
+$$B^2 - 4AC = 16 - 16 = 0,$$
+
+y como es igual a cero, la cónica es una **parábola**. Esto se nota también en que la parte cuadrática es un cuadrado perfecto: $4x^2 + 4xy + y^2 = (2x + y)^2$.
 
 ### Ángulo de rotación
 
-(Paso 3.2 y 3.3: tu explicación del caso $A \ne C$ y el código)
+Para eliminar el término $xy$ hay tres casos:
+
+- Si $B = 0$, no hace falta rotar ($\theta = 0$).
+- Si $A = C$, la tangente de $2\theta$ no está definida, así que $2\theta = 90°$ y $\theta = 45°$.
+- Si $A \neq C$, se usa $\tan 2\theta = \dfrac{B}{A - C}$.
+
+En nuestra cónica $B = 4 \neq 0$ y $A = 4 \neq C = 1$, así que estamos en el **tercer caso**:
+
+$$\tan 2\theta = \frac{4}{4 - 1} = \frac{4}{3} \quad\Longrightarrow\quad \theta = \frac{1}{2}\arctan\frac{4}{3}.$$
+
+```{python}
+theta = angulo_rotacion(A, B, C)
+theta, sp.N(sp.deg(theta), 5)
+```
+
+El ángulo es $\theta = \tfrac12\arctan\tfrac43 \approx 26.565°$. Para usar la rotación necesitamos $\cos\theta$ y $\operatorname{sen}\theta$ exactos. SymPy no simplifica `cos(atan(4/3)/2)` directamente, así que usamos las fórmulas del ángulo medio. Como $\theta$ está entre $0°$ y $90°$, tomamos las raíces positivas.
+
+```{python}
+c = sp.simplify(sp.sqrt((1 + sp.cos(2*theta)) / 2))
+s = sp.simplify(sp.sqrt((1 - sp.cos(2*theta)) / 2))
+
+assert sp.simplify(s / c) == sp.Rational(1, 2)   # tan θ = 1/2
+c, s
+```
+
+Resulta $\cos\theta = \tfrac{2\sqrt5}{5}$ y $\operatorname{sen}\theta = \tfrac{\sqrt5}{5}$, por lo que $\tan\theta = \tfrac12$.
 
 ### Rotación de los ejes
 
-(Paso 3.4)
+Las ecuaciones de rotación son
+
+$$x = u\cos\theta - v\operatorname{sen}\theta = \frac{2u - v}{\sqrt5}, \qquad y = u\operatorname{sen}\theta + v\cos\theta = \frac{u + 2v}{\sqrt5}.$$
+
+Sustituimos en la ecuación original y expandimos:
+
+```{python}
+R = sp.Matrix([[c, -s], [s, c]])
+xy_rot = R * sp.Matrix([u, v])
+
+ec_uv = sp.expand(conica.subs({x: xy_rot[0], y: xy_rot[1]}, simultaneous=True))
+sp.Eq(ec_uv, 0)
+```
+
+La ecuación en los ejes girados es
+
+$$5u^2 + 2u - v - 1 = 0.$$
+
+Desapareció el término $uv$ y tampoco hay término $v^2$, como corresponde a una parábola.
 
 ### Forma canónica
 
-(Paso 3.5)
+Despejamos $v$ y completamos el cuadrado en $u$:
+
+```{python}
+v_sol = sp.solve(sp.Eq(ec_uv, 0), v)[0]            # v = 5u² + 2u − 1
+a2, b2, c2 = sp.Poly(v_sol, u).all_coeffs()
+
+h = -b2 / (2*a2)                                    # u del vértice
+k = sp.simplify(v_sol.subs(u, h))                   # v del vértice
+p = 1 / (4*a2)                                      # parámetro de la parábola
+
+v_sol, (h, k, p)
+```
+
+Con $h = -\tfrac15$, $k = -\tfrac65$ y $p = \tfrac1{20}$, la ecuación queda en la forma canónica
+
+$$\left(u + \frac15\right)^2 = \frac15\left(v + \frac65\right), \qquad\text{es decir,}\qquad (u - h)^2 = 4p\,(v - k).$$
+
+Como el coeficiente de $u^2$ es positivo, la parábola abre hacia el sentido positivo del eje $v$.
 
 ### Elementos de la parábola
 
-(Paso 3.6, con la tabla en LaTeX, y el Paso 3.7 con las comprobaciones)
+Calculamos los elementos en el sistema $(u, v)$ y los regresamos al sistema original con la matriz de rotación.
+
+```{python}
+foco_uv = (h, k + p)
+dir_uv = k - p
+
+def a_xy(punto):
+    """Pasa un punto (u, v) a coordenadas originales (x, y)."""
+    return tuple(sp.simplify(e) for e in R * sp.Matrix(punto))
+
+vertice_xy = a_xy((h, k))
+foco_xy = a_xy(foco_uv)
+
+u_xy, v_xy = [sp.simplify(e) for e in R.T * sp.Matrix([x, y])]
+directriz_xy = sp.Eq(v_xy, dir_uv)
+eje_xy = sp.Eq(u_xy, h)
+
+vertice_xy, foco_xy, directriz_xy, eje_xy
+```
+
+| Elemento | En $(u, v)$ | En $(x, y)$ |
+|:-------------------|:------------------------:|:------------------------:|
+| Vértice | $\left(-\tfrac15,\ -\tfrac65\right)$ | $\left(\tfrac{4\sqrt5}{25},\ -\tfrac{13\sqrt5}{25}\right)$ |
+| Foco | $\left(-\tfrac15,\ -\tfrac{23}{20}\right)$ | $\left(\tfrac{3\sqrt5}{20},\ -\tfrac{\sqrt5}{2}\right)$ |
+| Directriz | $v = -\tfrac54$ | $x - 2y = \tfrac{5\sqrt5}{4}$ |
+| Eje de simetría | $u = -\tfrac15$ | $2x + y = -\tfrac{\sqrt5}{5}$ |
+| Parámetro | $p = \tfrac1{20}$ | $p = \tfrac1{20}$ |
+
+El vértice y el foco están muy cerca porque $p = \tfrac1{20}$ es pequeño: la parábola es angosta.
+
+#### Comprobaciones
+
+Verificamos dos propiedades: el vértice debe cumplir la ecuación original, y cualquier punto de la parábola debe estar a la misma distancia del foco que de la directriz.
+
+```{python}
+# El vértice está sobre la parábola original
+assert sp.simplify(conica.subs({x: vertice_xy[0], y: vertice_xy[1]})) == 0
+
+# Un punto cualquiera de la parábola equidista del foco y de la directriz
+P = (1, v_sol.subs(u, 1))
+dist_foco = sp.sqrt((P[0] - foco_uv[0])**2 + (P[1] - foco_uv[1])**2)
+dist_dir = abs(P[1] - dir_uv)
+assert sp.simplify(dist_foco - dist_dir) == 0
+
+print("✅ Elementos verificados")
+```
+
+## Resumen
+
+La cónica $4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0$ es una **parábola** (discriminante $0$). Al rotar los ejes un ángulo $\theta = \tfrac12\arctan\tfrac43 \approx 26.57°$ obtenemos $(u + \tfrac15)^2 = \tfrac15\,(v + \tfrac65)$, con vértice en $\left(\tfrac{4\sqrt5}{25},\,-\tfrac{13\sqrt5}{25}\right)$ y foco en $\left(\tfrac{3\sqrt5}{20},\,-\tfrac{\sqrt5}{2}\right)$ en el sistema original.
