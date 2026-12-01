@@ -48,3 +48,12 @@ def matriz_rotacion(theta):
     t = float(theta)                      # NumPy necesita un número, no un símbolo de SymPy
     return np.array([[np.cos(t), -np.sin(t)],
                      [np.sin(t),  np.cos(t)]])
+                     
+def plano_cartesiano(ax):
+    """Prepara un plano cartesiano: ejes en el origen, cuadrícula y misma escala."""
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.axvline(0, color="black", linewidth=0.8)
+    ax.grid(True, alpha=0.3)
+    ax.set_aspect("equal")
+    ax.set_xlabel("$x$")
+    ax.set_ylabel("$y$")
