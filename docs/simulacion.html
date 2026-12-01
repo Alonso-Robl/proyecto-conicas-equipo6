@@ -224,25 +224,13 @@ window.Quarto = {
 </header>
 
 
-<div id="c0d566aa" class="cell" data-execution_count="1">
+<div id="dad2dd17" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">ModuleNotFoundError</span>                       Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[1]</span><span class="ansi-green-fg">, line 2</span>
-<span class="ansi-green-fg">      1</span> <span style="font-weight:bold;color:rgb(0,135,0)">import</span> numpy <span style="font-weight:bold;color:rgb(0,135,0)">as</span> np
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> <span style="font-weight:bold;color:rgb(0,135,0)">import</span> sympy <span style="font-weight:bold;color:rgb(0,135,0)">as</span> sp
-<span class="ansi-green-fg">      3</span> <span style="font-weight:bold;color:rgb(0,135,0)">import</span> matplotlib.pyplot <span style="font-weight:bold;color:rgb(0,135,0)">as</span> plt
-
-<span class="ansi-red-fg">ModuleNotFoundError</span>: No module named 'sympy'</pre>
-</div>
-</div>
 </div>
 <section id="planteamiento" class="level2">
 <h2 class="anchored" data-anchor-id="planteamiento">Planteamiento</h2>
@@ -254,7 +242,7 @@ window.Quarto = {
 <section id="parámetros-de-la-simulación" class="level3">
 <h3 class="anchored" data-anchor-id="parámetros-de-la-simulación">Parámetros de la simulación</h3>
 <p>Para que el resultado sea <strong>reproducible</strong> fijamos una semilla y el número de puntos.</p>
-<div id="49d891e8" class="cell" data-execution_count="2">
+<div id="f912ddaf" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SEMILLA <span class="op">=</span> <span class="dv">2026</span>            <span class="co"># semilla del generador de números aleatorios</span></span>
@@ -279,7 +267,7 @@ Repeticiones por cada N en la convergencia: 30</code></pre>
 <h2 class="anchored" data-anchor-id="valor-exacto">Valor exacto</h2>
 <p>Con SymPy calculamos el área exacta como una integral:</p>
 <p><span class="math display">\[\text{Área} = \int_{h-2p}^{h+2p} \left[ (k + p) - \left( k + \frac{(u-h)^2}{4p} \right) \right] du.\]</span></p>
-<div id="e067bb2c" class="cell" data-execution_count="3">
+<div id="faa871da" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>hs, ks, ps <span class="op">=</span> sp.Rational(<span class="op">-</span><span class="dv">1</span>, <span class="dv">5</span>), sp.Rational(<span class="op">-</span><span class="dv">6</span>, <span class="dv">5</span>), sp.Rational(<span class="dv">1</span>, <span class="dv">20</span>)</span>
@@ -290,186 +278,143 @@ Repeticiones por cada N en la convergencia: 30</code></pre>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>area_exacta, <span class="bu">float</span>(area_exacta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[3]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> hs, ks, ps = sp.Rational(-<span class="ansi-green-fg">1</span>, <span class="ansi-green-fg">5</span>), sp.Rational(-<span class="ansi-green-fg">6</span>, <span class="ansi-green-fg">5</span>), sp.Rational(<span class="ansi-green-fg">1</span>, <span class="ansi-green-fg">20</span>)
-<span class="ansi-green-fg">      2</span> uu = sp.symbols(<span class="ansi-yellow-fg">"u"</span>, real=<span style="font-weight:bold;color:rgb(0,135,0)">True</span>)
-<span class="ansi-green-fg">      3</span> 
-<span class="ansi-green-fg">      4</span> integrando = (ks + ps) - (ks + (uu - hs)**<span class="ansi-green-fg">2</span> / (<span class="ansi-green-fg">4</span>*ps))
-
-<span class="ansi-red-fg">NameError</span>: name 'sp' is not defined</pre>
-</div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<pre><code>(1/150, 0.006666666666666667)</code></pre>
 </div>
 </div>
 <p>El resultado es <span class="math inline">\(\dfrac{1}{150} \approx 0.006667\)</span>. En general, para cualquier parábola, el área entre la curva y su lado recto es <span class="math inline">\(\dfrac{8p^2}{3}\)</span>, y con <span class="math inline">\(p = \tfrac1{20}\)</span> da lo mismo. ## Estimación con Monte Carlo</p>
 <p>Encerramos la región en un <strong>rectángulo</strong> <span class="math inline">\([h - 2p,\, h + 2p] \times [k,\, k + p]\)</span> y lanzamos puntos uniformes dentro de él. Un punto cae en la región <span class="math inline">\(\mathcal{R}\)</span> si está por encima de la parábola (<span class="math inline">\(v \ge k + \tfrac{(u-h)^2}{4p}\)</span>). Como la proporción de puntos que caen dentro estima la proporción del área,</p>
 <p><span class="math display">\[\text{Área} \approx A_{\text{rectángulo}} \cdot \frac{\text{puntos dentro}}{N}.\]</span></p>
-<div id="4488469a" class="cell" data-execution_count="4">
+<div id="1ac1ce4e" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>u_min, u_max <span class="op">=</span> h <span class="op">-</span> <span class="dv">2</span><span class="op">*</span>p, h <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>p</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>v_min, v_max <span class="op">=</span> k, k <span class="op">+</span> p</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>area_rect <span class="op">=</span> (u_max <span class="op">-</span> u_min) <span class="op">*</span> (v_max <span class="op">-</span> v_min)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>pu <span class="op">=</span> rng.uniform(u_min, u_max, N)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>pv <span class="op">=</span> rng.uniform(v_min, v_max, N)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>dentro <span class="op">=</span> pv <span class="op">&gt;=</span> k <span class="op">+</span> (pu <span class="op">-</span> h)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>p)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>estimacion <span class="op">=</span> area_rect <span class="op">*</span> dentro.mean()</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>exacta <span class="op">=</span> <span class="bu">float</span>(area_exacta)</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Área del rectángulo: </span><span class="sc">{</span>area_rect<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Puntos dentro de la región: </span><span class="sc">{</span>dentro<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss"> de </span><span class="sc">{</span>N<span class="sc">:,}</span><span class="ss">"</span>)</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Estimación Monte Carlo: </span><span class="sc">{</span>estimacion<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Valor exacto:           </span><span class="sc">{</span>exacta<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Error absoluto: </span><span class="sc">{</span><span class="bu">abs</span>(estimacion <span class="op">-</span> exacta)<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Error relativo: </span><span class="sc">{</span><span class="bu">abs</span>(estimacion <span class="op">-</span> exacta) <span class="op">/</span> exacta<span class="sc">:.2%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>u_min, u_max <span class="op">=</span> h <span class="op">-</span> <span class="dv">2</span><span class="op">*</span>p, h <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>p</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>v_min, v_max <span class="op">=</span> k, k <span class="op">+</span> p</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>area_rect <span class="op">=</span> (u_max <span class="op">-</span> u_min) <span class="op">*</span> (v_max <span class="op">-</span> v_min)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>pu <span class="op">=</span> rng.uniform(u_min, u_max, N)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>pv <span class="op">=</span> rng.uniform(v_min, v_max, N)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>dentro <span class="op">=</span> pv <span class="op">&gt;=</span> k <span class="op">+</span> (pu <span class="op">-</span> h)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>p)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>estimacion <span class="op">=</span> area_rect <span class="op">*</span> dentro.mean()</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>exacta <span class="op">=</span> <span class="bu">float</span>(area_exacta)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Área del rectángulo: </span><span class="sc">{</span>area_rect<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Puntos dentro de la región: </span><span class="sc">{</span>dentro<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,}</span><span class="ss"> de </span><span class="sc">{</span>N<span class="sc">:,}</span><span class="ss">"</span>)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Estimación Monte Carlo: </span><span class="sc">{</span>estimacion<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Valor exacto:           </span><span class="sc">{</span>exacta<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Error absoluto: </span><span class="sc">{</span><span class="bu">abs</span>(estimacion <span class="op">-</span> exacta)<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Error relativo: </span><span class="sc">{</span><span class="bu">abs</span>(estimacion <span class="op">-</span> exacta) <span class="op">/</span> exacta<span class="sc">:.2%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[4]</span><span class="ansi-green-fg">, line 12</span>
-<span class="ansi-green-fg">      8</span> pv = rng.uniform(v_min, v_max, N)
-<span class="ansi-green-fg">      9</span> dentro = pv &gt;= k + (pu - h)**<span class="ansi-green-fg">2</span> / (<span class="ansi-green-fg">4</span>*p)
-<span class="ansi-green-fg">     10</span> 
-<span class="ansi-green-fg">     11</span> estimacion = area_rect * dentro.mean()
-<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">12</span> exacta = float(area_exacta)
-<span class="ansi-green-fg">     13</span> 
-<span class="ansi-green-fg">     14</span> print(f"Área del rectángulo: {area_rect:.6f}")
-<span class="ansi-green-fg">     15</span> print(f"Puntos dentro de la región: {dentro.sum():,} de {N:,}")
-
-<span class="ansi-red-fg">NameError</span>: name 'area_exacta' is not defined</pre>
+<div class="cell-output cell-output-stdout">
+<pre><code>Área del rectángulo: 0.010000
+Puntos dentro de la región: 66,490 de 100,000
+Estimación Monte Carlo: 0.006649
+Valor exacto:           0.006667
+Error absoluto: 1.77e-05
+Error relativo: 0.26%</code></pre>
 </div>
 </div>
-</div>
+<div id="cell-fig-puntos" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>n_graf <span class="op">=</span> <span class="dv">3000</span>                                   <span class="co"># solo graficamos una parte para que se vea claro</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>uc <span class="op">=</span> np.linspace(u_min, u_max, <span class="dv">400</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>))</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>ax.scatter(pu[:n_graf][<span class="op">~</span>dentro[:n_graf]], pv[:n_graf][<span class="op">~</span>dentro[:n_graf]],</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>           s<span class="op">=</span><span class="dv">4</span>, color<span class="op">=</span><span class="st">"lightgray"</span>, label<span class="op">=</span><span class="st">"Fuera"</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ax.scatter(pu[:n_graf][dentro[:n_graf]], pv[:n_graf][dentro[:n_graf]],</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>           s<span class="op">=</span><span class="dv">4</span>, color<span class="op">=</span><span class="st">"tab:green"</span>, label<span class="op">=</span><span class="st">"Dentro"</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>ax.plot(uc, k <span class="op">+</span> (uc <span class="op">-</span> h)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>p), color<span class="op">=</span><span class="st">"tab:blue"</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"Parábola"</span>)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>ax.axhline(k <span class="op">+</span> p, color<span class="op">=</span><span class="st">"tab:red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Lado recto"</span>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$u$"</span>)</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"$v$"</span>)</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Método de Monte Carlo en coordenadas $(u, v)$"</span>)</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.3</span>), fontsize<span class="op">=</span><span class="dv">8</span>, ncol<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n_graf <span class="op">=</span> <span class="dv">3000</span>                                   <span class="co"># solo graficamos una parte para que se vea claro</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>uc <span class="op">=</span> np.linspace(u_min, u_max, <span class="dv">400</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>))</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>ax.scatter(pu[:n_graf][<span class="op">~</span>dentro[:n_graf]], pv[:n_graf][<span class="op">~</span>dentro[:n_graf]],</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>           s<span class="op">=</span><span class="dv">4</span>, color<span class="op">=</span><span class="st">"lightgray"</span>, label<span class="op">=</span><span class="st">"Fuera"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>ax.scatter(pu[:n_graf][dentro[:n_graf]], pv[:n_graf][dentro[:n_graf]],</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>           s<span class="op">=</span><span class="dv">4</span>, color<span class="op">=</span><span class="st">"tab:green"</span>, label<span class="op">=</span><span class="st">"Dentro"</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>ax.plot(uc, k <span class="op">+</span> (uc <span class="op">-</span> h)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>p), color<span class="op">=</span><span class="st">"tab:blue"</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"Parábola"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>ax.axhline(k <span class="op">+</span> p, color<span class="op">=</span><span class="st">"tab:red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Lado recto"</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"$u$"</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"$v$"</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Método de Monte Carlo en coordenadas $(u, v)$"</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.3</span>), fontsize<span class="op">=</span><span class="dv">8</span>, ncol<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="fig-puntos" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div id="fig-puntos" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-puntos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[5]</span><span class="ansi-green-fg">, line 4</span>
-<span class="ansi-green-fg">      1</span> n_graf = <span class="ansi-green-fg">3000</span>                                   <span style="font-style:italic;color:rgb(95,135,135)"># solo graficamos una parte para que se vea claro</span>
-<span class="ansi-green-fg">      2</span> uc = np.linspace(u_min, u_max, <span class="ansi-green-fg">400</span>)
-<span class="ansi-green-fg">      3</span> 
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">4</span> fig, ax = plt.subplots(figsize=(<span class="ansi-green-fg">9</span>, <span class="ansi-green-fg">4.5</span>))
-<span class="ansi-green-fg">      5</span> ax.scatter(pu[:n_graf][~dentro[:n_graf]], pv[:n_graf][~dentro[:n_graf]],
-<span class="ansi-green-fg">      6</span>            s=<span class="ansi-green-fg">4</span>, color=<span class="ansi-yellow-fg">"lightgray"</span>, label=<span class="ansi-yellow-fg">"Fuera"</span>)
-<span class="ansi-green-fg">      7</span> ax.scatter(pu[:n_graf][dentro[:n_graf]], pv[:n_graf][dentro[:n_graf]],
-
-<span class="ansi-red-fg">NameError</span>: name 'plt' is not defined</pre>
+<img src="simulacion_files/figure-html/fig-puntos-output-1.png" width="758" height="283" class="figure-img">
 </div>
-</div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-puntos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-puntos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Puntos aleatorios en el rectángulo que encierra la región: los verdes caen dentro de la región (entre la parábola y el lado recto) y los grises fuera.
 </figcaption>
 </figure>
+</div>
+</div>
 </div>
 <p>La <a href="#fig-puntos" class="quarto-xref">Figure&nbsp;1</a> muestra la idea: la fracción de puntos verdes, multiplicada por el área del rectángulo, es la estimación del área. Con <span class="math inline">\(N = 100\,000\)</span> puntos obtuvimos una estimación muy cercana al valor exacto <span class="math inline">\(\tfrac1{150}\)</span>. ## Convergencia</p>
 <p>El error de Monte Carlo disminuye al aumentar el número de puntos <span class="math inline">\(N\)</span>. Como una sola estimación puede salir más cerca o más lejos del valor exacto por pura casualidad, para cada <span class="math inline">\(N\)</span> repetimos la estimación <code>REPS</code> veces y promediamos el error absoluto:</p>
-<div id="f1490ff5" class="cell" data-execution_count="6">
+<div id="9659a7f0" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>rng_conv <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.unique(np.logspace(<span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">9</span>).astype(<span class="bu">int</span>))     <span class="co"># 100, 316, 1 000, ..., 1 000 000</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>error_medio <span class="op">=</span> []</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> Ns:</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    errores <span class="op">=</span> []</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(REPS):</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        ux <span class="op">=</span> rng_conv.uniform(u_min, u_max, m)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        vx <span class="op">=</span> rng_conv.uniform(v_min, v_max, m)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        est <span class="op">=</span> area_rect <span class="op">*</span> np.mean(vx <span class="op">&gt;=</span> k <span class="op">+</span> (ux <span class="op">-</span> h)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>p))</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        errores.append(<span class="bu">abs</span>(est <span class="op">-</span> exacta))</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    error_medio.append(np.mean(errores))</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>error_medio <span class="op">=</span> np.array(error_medio)</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'N'</span><span class="sc">:&gt;10}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Error absoluto medio'</span><span class="sc">:&gt;22}</span><span class="ss">"</span>)</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, e <span class="kw">in</span> <span class="bu">zip</span>(Ns, error_medio):</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>m<span class="sc">:&gt;10,}</span><span class="ss"> </span><span class="sc">{</span>e<span class="sc">:&gt;22.2e}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rng_conv <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.unique(np.logspace(<span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">9</span>).astype(<span class="bu">int</span>))     <span class="co"># 100, 316, 1 000, ..., 1 000 000</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>error_medio <span class="op">=</span> []</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> Ns:</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    errores <span class="op">=</span> []</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(REPS):</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        ux <span class="op">=</span> rng_conv.uniform(u_min, u_max, m)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        vx <span class="op">=</span> rng_conv.uniform(v_min, v_max, m)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        est <span class="op">=</span> area_rect <span class="op">*</span> np.mean(vx <span class="op">&gt;=</span> k <span class="op">+</span> (ux <span class="op">-</span> h)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>p))</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        errores.append(<span class="bu">abs</span>(est <span class="op">-</span> exacta))</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    error_medio.append(np.mean(errores))</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>error_medio <span class="op">=</span> np.array(error_medio)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'N'</span><span class="sc">:&gt;10}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Error absoluto medio'</span><span class="sc">:&gt;22}</span><span class="ss">"</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, e <span class="kw">in</span> <span class="bu">zip</span>(Ns, error_medio):</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>m<span class="sc">:&gt;10,}</span><span class="ss"> </span><span class="sc">{</span>e<span class="sc">:&gt;22.2e}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[6]</span><span class="ansi-green-fg">, line 11</span>
-<span class="ansi-green-fg">      7</span>     <span style="font-weight:bold;color:rgb(0,135,0)">for</span> _ <span style="font-weight:bold;color:rgb(0,135,0)">in</span> range(REPS):
-<span class="ansi-green-fg">      8</span>         ux = rng_conv.uniform(u_min, u_max, m)
-<span class="ansi-green-fg">      9</span>         vx = rng_conv.uniform(v_min, v_max, m)
-<span class="ansi-green-fg">     10</span>         est = area_rect * np.mean(vx &gt;= k + (ux - h)**<span class="ansi-green-fg">2</span> / (<span class="ansi-green-fg">4</span>*p))
-<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">11</span>         errores.append(abs(est - exacta))
-<span class="ansi-green-fg">     12</span>     error_medio.append(np.mean(errores))
-<span class="ansi-green-fg">     13</span> error_medio = np.array(error_medio)
-<span class="ansi-green-fg">     14</span> 
-
-<span class="ansi-red-fg">NameError</span>: name 'exacta' is not defined</pre>
-</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         N   Error absoluto medio
+       100               3.72e-04
+       316               2.05e-04
+     1,000               1.12e-04
+     3,162               8.11e-05
+    10,000               4.27e-05
+    31,622               1.67e-05
+   100,000               1.01e-05
+   316,227               6.58e-06
+ 1,000,000               4.22e-06</code></pre>
 </div>
 </div>
 <p>La teoría dice que el error típico es proporcional a <span class="math inline">\(1/\sqrt{N}\)</span>. Si <span class="math inline">\(q\)</span> es la fracción del rectángulo que ocupa la región, el error medio esperado es <span class="math inline">\(A_{\text{rect}}\sqrt{\dfrac{q(1-q)}{N}}\sqrt{\dfrac{2}{\pi}}\)</span>. Aquí <span class="math inline">\(q = \dfrac{1/150}{0.01} = \dfrac23\)</span>.</p>
+<div id="cell-fig-convergencia" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> exacta <span class="op">/</span> area_rect</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>error_teorico <span class="op">=</span> area_rect <span class="op">*</span> np.sqrt(q <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> q) <span class="op">/</span> Ns) <span class="op">*</span> np.sqrt(<span class="dv">2</span> <span class="op">/</span> np.pi)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>))</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>ax.loglog(Ns, error_medio, <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"tab:blue"</span>, label<span class="op">=</span><span class="st">"Error medio observado"</span>)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>ax.loglog(Ns, error_teorico, <span class="st">"k--"</span>, label<span class="op">=</span><span class="vs">r"Tendencia teórica </span><span class="dv">$</span><span class="er">\</span><span class="vs">propto 1/</span><span class="dv">\s</span><span class="vs">qrt{N}</span><span class="dv">$</span><span class="vs">"</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Número de puntos $N$"</span>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Error absoluto medio"</span>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Convergencia del método de Monte Carlo"</span>)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> exacta <span class="op">/</span> area_rect</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>error_teorico <span class="op">=</span> area_rect <span class="op">*</span> np.sqrt(q <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> q) <span class="op">/</span> Ns) <span class="op">*</span> np.sqrt(<span class="dv">2</span> <span class="op">/</span> np.pi)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>ax.loglog(Ns, error_medio, <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"tab:blue"</span>, label<span class="op">=</span><span class="st">"Error medio observado"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>ax.loglog(Ns, error_teorico, <span class="st">"k--"</span>, label<span class="op">=</span><span class="vs">r"Tendencia teórica </span><span class="dv">$</span><span class="er">\</span><span class="vs">propto 1/</span><span class="dv">\s</span><span class="vs">qrt{N}</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Número de puntos $N$"</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Error absoluto medio"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Convergencia del método de Monte Carlo"</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="fig-convergencia" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div id="fig-convergencia" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-convergencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[7]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> q = exacta / area_rect
-<span class="ansi-green-fg">      2</span> error_teorico = area_rect * np.sqrt(q * (<span class="ansi-green-fg">1</span> - q) / Ns) * np.sqrt(<span class="ansi-green-fg">2</span> / np.pi)
-<span class="ansi-green-fg">      3</span> 
-<span class="ansi-green-fg">      4</span> fig, ax = plt.subplots(figsize=(<span class="ansi-green-fg">7</span>, <span class="ansi-green-fg">4.5</span>))
-
-<span class="ansi-red-fg">NameError</span>: name 'exacta' is not defined</pre>
+<img src="simulacion_files/figure-html/fig-convergencia-output-1.png" width="600" height="417" class="figure-img">
 </div>
-</div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-convergencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-convergencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Error absoluto medio de la estimación de Monte Carlo en función del número de puntos <span class="math inline">\(N\)</span> (escala logarítmica). La línea discontinua es la tendencia teórica, proporcional a <span class="math inline">\(1/\sqrt{N}\)</span>.
 </figcaption>
 </figure>
+</div>
+</div>
 </div>
 <p>En la <a href="#fig-convergencia" class="quarto-xref">Figure&nbsp;2</a> el error observado sigue la tendencia <span class="math inline">\(1/\sqrt{N}\)</span>: para reducir el error a la décima parte hacen falta cien veces más puntos. Por eso Monte Carlo es sencillo de programar, pero lento para lograr mucha precisión. ## Resumen</p>
 <table class="caption-top table">
