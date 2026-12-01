@@ -7,5 +7,234 @@ jupyter: python3
 import numpy as np
 import sympy as sp
 import matplotlib.pyplot as plt
-from funciones import matriz_rotacion
+import plotly.graph_objects as go
+from funciones import (x, y, u, v, coeficientes, angulo_rotacion,
+                       matriz_rotacion, plano_cartesiano)
 ```
+
+En esta página graficamos la parábola $4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0$ y comprobamos numéricamente los resultados del análisis algebraico.
+
+## Datos del análisis
+
+Cada página de Quarto se ejecuta por separado, así que recalculamos aquí lo necesario a partir de los resultados de la página *Análisis*.
+
+```{python}
+conica = 4*x**2 + 4*x*y + y**2 + sp.sqrt(5)*x - 1
+A, B, C, D, E, F = coeficientes(conica)
+
+theta_exacto = angulo_rotacion(A, B, C)          # θ = ½ arctan(4/3)
+theta = float(theta_exacto)
+R = matriz_rotacion(theta)
+
+# Forma canónica (u - h)² = 4p (v - k), obtenida en la página Análisis
+h, k, p = -1/5, -6/5, 1/20
+
+f = sp.lambdify((x, y), conica, "numpy")         # la ecuación original como función de NumPy
+vertice = R @ np.array([h, k])                   # pasamos (u, v) → (x, y)
+foco = R @ np.array([h, k + p])
+
+assert abs(f(*vertice)) < 1e-12                  # el vértice está sobre la parábola
+print(f"θ = {np.degrees(theta):.3f}°")
+```
+## La cónica y sus elementos
+
+La @fig-parabola muestra la parábola original junto con los ejes rotados $u$ y $v$ y sus elementos: el vértice, el foco, la directriz, el eje de la parábola y el parámetro $p = \tfrac1{20}$.
+
+```{python}
+#| label: fig-parabola
+#| fig-cap: "La parábola $4x^2 + 4xy + y^2 + \\sqrt{5}\\,x - 1 = 0$ con sus ejes rotados $u$ y $v$, su vértice, su foco, su directriz y su eje."
+
+X, Y = np.meshgrid(np.linspace(-3, 3, 600), np.linspace(-3, 4, 700))
+Z = f(X, Y)
+
+t_ejes = np.array([-4.0, 4.0])      # decimales: con enteros, full_like truncaría h y k - p
+eje_u = R @ np.vstack([t_ejes, np.zeros_like(t_ejes)])                  # eje u (eje x girado)
+eje_v = R @ np.vstack([np.zeros_like(t_ejes), t_ejes])                  # eje v (eje y girado)
+eje_parabola = R @ np.vstack([np.full_like(t_ejes, h), t_ejes])         # recta u = h
+directriz = R @ np.vstack([t_ejes, np.full_like(t_ejes, k - p)])        # recta v = k - p
+
+fig, ax = plt.subplots(figsize=(7, 7))
+plano_cartesiano(ax)
+ax.contour(X, Y, Z, levels=[0], colors="tab:blue", linewidths=2)
+ax.plot([], [], color="tab:blue", linewidth=2, label="Parábola")
+ax.plot(*eje_u, "g--", label="Eje $u$")
+ax.plot(*eje_v, "m--", label="Eje $v$")
+ax.plot(*eje_parabola, color="orange", linestyle=":", linewidth=2, label="Eje de la parábola")
+ax.plot(*directriz, color="red", linestyle="-.", label="Directriz")
+ax.scatter(*vertice, color="black", zorder=3, label="Vértice")
+ax.scatter(*foco, color="red", zorder=3, label="Foco")
+ax.plot([], [], " ", label=r"$p = \frac{1}{20}$")
+ax.set_xlim(-3, 3)
+ax.set_ylim(-3, 4)
+ax.set_title("Parábola rotada con sus ejes y elementos")
+ax.legend(loc="upper right", fontsize=8)
+plt.show()
+```
+
+Los ejes $u$ y $v$ son los ejes $x$ y $y$ girados $\theta \approx 26.57°$. El eje de la parábola es paralelo al eje $v$ y la directriz es paralela al eje $u$. El vértice $\approx (0.358,\,-1.163)$ y el foco $\approx (0.335,\,-1.118)$ casi se encimaban porque $p = \tfrac1{20}$ es muy pequeño: la parábola es angosta.
+
+## Comprobación con una matriz de rotación
+
+En clase vimos la rotación de ejes con las ecuaciones
+$x = u\cos\theta - v\operatorname{sen}\theta$ y $y = u\operatorname{sen}\theta + v\cos\theta$ (aquí $x' = u$ y $y' = v$).
+Estas ecuaciones son el producto de la matriz de rotación por el vector $(u, v)$:
+
+$$
+\begin{pmatrix} x \\ y \end{pmatrix}
+=
+\begin{pmatrix} \cos\theta & -\operatorname{sen}\theta \\ \operatorname{sen}\theta & \cos\theta \end{pmatrix}
+\begin{pmatrix} u \\ v \end{pmatrix}
+=
+\begin{pmatrix} \cos\theta \cdot u + (-\operatorname{sen}\theta)\cdot v \\ \operatorname{sen}\theta \cdot u + \cos\theta \cdot v \end{pmatrix}
+=
+\begin{pmatrix} u\cos\theta - v\operatorname{sen}\theta \\ u\operatorname{sen}\theta + v\cos\theta \end{pmatrix}.
+$$
+
+La primera fila de la matriz, multiplicada por la columna $(u, v)$, da la ecuación de $x$; la segunda fila da la de $y$.
+
+Hacemos el mismo producto con matrices de SymPy:
+
+```{python}
+th = sp.symbols("theta", real=True)
+R_sym = sp.Matrix([[sp.cos(th), -sp.sin(th)],
+                   [sp.sin(th),  sp.cos(th)]])
+
+producto = R_sym * sp.Matrix([u, v])           # el producto de matrices
+sp.Eq(x, producto[0]), sp.Eq(y, producto[1])   # son las ecuaciones de clase
+```
+
+Ahora sustituimos el ángulo de nuestra parábola para ver las ecuaciones con números:
+
+```{python}
+c = sp.simplify(sp.sqrt((1 + sp.cos(2*theta_exacto)) / 2))
+s = sp.simplify(sp.sqrt((1 - sp.cos(2*theta_exacto)) / 2))
+
+R_exacta = R_sym.subs({sp.cos(th): c, sp.sin(th): s})
+R_exacta, sp.simplify(R_exacta * sp.Matrix([u, v]))
+```
+
+Con $\cos\theta = \tfrac{2\sqrt5}{5}$ y $\operatorname{sen}\theta = \tfrac{\sqrt5}{5}$, resulta
+
+$$x = \frac{2u - v}{\sqrt5}, \qquad y = \frac{u + 2v}{\sqrt5}.$$
+
+### Comprobación numérica
+
+Parametrizamos la forma canónica $(u-h)^2 = 4p\,(v-k)$ con $u = h + 2pt$ y $v = k + pt^2$. Esto cumple la ecuación porque $(2pt)^2 = 4p\cdot pt^2$. Luego la giramos con la matriz de NumPy y evaluamos la ecuación **original** en los puntos girados:
+
+```{python}
+t = np.linspace(-10, 10, 400)
+canonica = np.vstack([h + 2*p*t, k + p*t**2])    # puntos (u, v), forma 2 × 400
+
+girada = R @ canonica                            # puntos (x, y)
+
+error_max = np.max(np.abs(f(girada[0], girada[1])))
+print(f"Error máximo: {error_max:.2e}")
+
+assert error_max < 1e-10
+```
+
+El error máximo es del orden de $10^{-15}$, es decir, solo ruido de redondeo del computador: la canónica girada cae sobre la parábola original.
+
+Para ver si esto confirma la estrategia del ángulo, repetimos la comprobación con un ángulo equivocado, el que sale de usar la fracción invertida $\tfrac{A-C}{B}$:
+
+```{python}
+theta_mal = float(sp.atan((A - C) / B) / 2)
+mal = matriz_rotacion(theta_mal) @ canonica
+error_mal = np.max(np.abs(f(mal[0], mal[1])))
+print(f"θ equivocado = {np.degrees(theta_mal):.2f}°  →  error máximo: {error_mal:.2f}")
+```
+
+Con $\theta \approx 18.43°$ el error máximo es $\approx 6.85$, unos quince órdenes de magnitud mayor. Esto confirma que la fórmula $\tan 2\theta = \dfrac{B}{A-C}$, con $\theta \approx 26.57°$, es la correcta para el caso $A \neq C$.
+
+```{python}
+#| label: fig-rotacion
+#| fig-cap: "La forma canónica girada $\\theta \\approx 26.57°$ (puntos rojos) cae sobre la parábola original (línea azul)."
+
+fig, ax = plt.subplots(figsize=(7, 7))
+plano_cartesiano(ax)
+ax.contour(X, Y, f(X, Y), levels=[0], colors="tab:blue", linewidths=2)
+ax.plot([], [], color="tab:blue", linewidth=2, label="Parábola original")
+ax.plot(*girada[:, ::8], "o", color="red", markersize=4, label="Canónica girada")
+ax.set_xlim(-3, 3)
+ax.set_ylim(-3, 4)
+ax.set_title("Canónica girada contra la parábola original")
+ax.legend(loc="upper right")
+plt.show()
+```
+
+En la @fig-rotacion los puntos rojos coinciden con la curva azul en toda su longitud.
+
+## Comprobación como lugar geométrico
+
+Una parábola es el conjunto de puntos $P$ que están a la misma distancia del foco $F$ que de la directriz:
+
+$$d(P, F) = d(P, \text{directriz}).$$
+
+Comprobamos esta igualdad en los 400 puntos de la parábola de la sección anterior. Usamos el foco y la directriz en coordenadas originales que obtuvimos en el análisis: $F = \left(\tfrac{3\sqrt5}{20},\,-\tfrac{\sqrt5}{2}\right)$ y la directriz $x - 2y - \tfrac{5\sqrt5}{4} = 0$.
+
+```{python}
+foco_xy = np.array([3*np.sqrt(5)/20, -np.sqrt(5)/2])
+a_d, b_d, c_d = 1, -2, -5*np.sqrt(5)/4           # directriz: a x + b y + c = 0
+
+puntos = girada.T                                 # 400 × 2: un punto (x, y) por fila
+d_foco = np.linalg.norm(puntos - foco_xy, axis=1)
+d_directriz = np.abs(a_d*puntos[:, 0] + b_d*puntos[:, 1] + c_d) / np.hypot(a_d, b_d)
+
+dif_max = np.max(np.abs(d_foco - d_directriz))
+print(f"Puntos comprobados: {len(puntos)}")
+print(f"Diferencia máxima |d(P,F) - d(P,directriz)|: {dif_max:.2e}")
+
+assert np.allclose(d_foco, d_directriz)
+```
+
+```{python}
+#| label: fig-lugar
+#| fig-cap: "Distancia de cada punto de la parábola al foco y a la directriz, en función del parámetro $t$."
+
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.plot(t, d_foco, color="tab:blue", linewidth=3, label="$d(P, F)$")
+ax.plot(t, d_directriz, color="tab:orange", linestyle="--", linewidth=2, label="$d(P, \\mathrm{directriz})$")
+ax.set_xlabel("$t$")
+ax.set_ylabel("Distancia")
+ax.set_title("Definición de la parábola como lugar geométrico")
+ax.grid(True, alpha=0.3)
+ax.legend()
+plt.show()
+```
+
+La diferencia máxima entre ambas distancias es del orden de $10^{-15}$, es decir, redondeo. En la @fig-lugar las dos curvas se superponen: en **todos** los puntos comprobados la distancia al foco es igual a la distancia a la directriz. Esto confirma que el foco y la directriz que calculamos en el análisis son correctos y que la curva es una parábola.
+
+## La cónica en 3D
+
+La parábola es la curva de nivel $0$ de la superficie $z = F(x, y)$, donde $F(x, y) = 4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1$. Es decir, es la **intersección** de esa superficie con el plano $z = 0$.
+
+```{python}
+#| label: fig-3d
+#| fig-cap: "Superficie $z = F(x, y)$, plano $z = 0$ y su intersección: la parábola (línea roja)."
+
+gx = np.linspace(-3, 3, 120)
+gy = np.linspace(-3, 4, 140)
+GX, GY = np.meshgrid(gx, gy)
+GZ = f(GX, GY)
+
+curva = np.vstack([girada, np.zeros(girada.shape[1])])   # puntos (x, y, 0) de la parábola
+
+fig3d = go.Figure()
+fig3d.add_trace(go.Surface(x=GX, y=GY, z=GZ, colorscale="Viridis", opacity=0.75,
+                           showscale=False, showlegend=True, name="z = F(x, y)"))
+fig3d.add_trace(go.Surface(x=GX, y=GY, z=np.zeros_like(GX),
+                           colorscale=[[0, "gray"], [1, "gray"]], opacity=0.3,
+                           showscale=False, showlegend=True, name="Plano z = 0"))
+fig3d.add_trace(go.Scatter3d(x=curva[0], y=curva[1], z=curva[2], mode="lines",
+                             line=dict(color="red", width=6), name="Parábola (z = 0)"))
+fig3d.update_layout(
+    title="La parábola como curva de nivel 0 de z = F(x, y)",
+    scene=dict(xaxis_title="x", yaxis_title="y", zaxis_title="z",
+               zaxis=dict(range=[-10, 40])),
+    height=600,
+    legend=dict(x=0.02, y=0.98),
+)
+fig3d.show()
+```
+
+En la @fig-3d la superficie $z = F(x, y)$ corta al plano $z = 0$ justo a lo largo de la parábola (línea roja). Puedes girar la figura con el mouse para verlo desde distintos ángulos. Los puntos donde la superficie está por debajo del plano son los que cumplen $F(x, y) < 0$, y los que están por encima cumplen $F(x, y) > 0$.
