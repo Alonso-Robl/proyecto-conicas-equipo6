@@ -8,3 +8,153 @@ import numpy as np
 import sympy as sp
 import matplotlib.pyplot as plt
 ```
+
+## Planteamiento
+
+Queremos estimar, con el método de Monte Carlo, el área de la región que queda entre la parábola $4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0$ y su **lado recto**, es decir, la recta perpendicular al eje de la parábola que pasa por el foco.
+
+La rotación y la traslación **conservan las áreas**, así que es más fácil trabajar en las coordenadas $(u, v)$ del análisis, donde la parábola está en forma canónica:
+
+$$\left(u - h\right)^2 = 4p\,(v - k), \qquad h = -\frac15,\quad k = -\frac65,\quad p = \frac1{20}.$$
+
+En esas coordenadas el foco está en $(h,\, k + p)$, el lado recto es la recta $v = k + p$ y corta a la parábola en $u = h \pm 2p$. La región es
+
+$$\mathcal{R} = \left\{ (u, v) :\ h - 2p \le u \le h + 2p,\ \ k + \frac{(u - h)^2}{4p} \le v \le k + p \right\}.$$
+
+### Parámetros de la simulación
+
+Para que el resultado sea **reproducible** fijamos una semilla y el número de puntos.
+
+```{python}
+SEMILLA = 2026            # semilla del generador de números aleatorios
+N = 100_000               # puntos de la estimación principal
+REPS = 30                 # repeticiones por cada N en el estudio de convergencia
+
+h, k, p = -1/5, -6/5, 1/20    # forma canónica (página Análisis)
+
+print(f"Semilla: {SEMILLA}")
+print(f"Puntos en la estimación principal: {N:,}")
+print(f"Repeticiones por cada N en la convergencia: {REPS}")
+```
+## Valor exacto
+
+Con SymPy calculamos el área exacta como una integral:
+
+$$\text{Área} = \int_{h-2p}^{h+2p} \left[ (k + p) - \left( k + \frac{(u-h)^2}{4p} \right) \right] du.$$
+
+```{python}
+hs, ks, ps = sp.Rational(-1, 5), sp.Rational(-6, 5), sp.Rational(1, 20)
+uu = sp.symbols("u", real=True)
+
+integrando = (ks + ps) - (ks + (uu - hs)**2 / (4*ps))
+area_exacta = sp.integrate(integrando, (uu, hs - 2*ps, hs + 2*ps))
+
+area_exacta, float(area_exacta)
+```
+
+El resultado es $\dfrac{1}{150} \approx 0.006667$. En general, para cualquier parábola, el área entre la curva y su lado recto es $\dfrac{8p^2}{3}$, y con $p = \tfrac1{20}$ da lo mismo.
+## Estimación con Monte Carlo
+
+Encerramos la región en un **rectángulo** $[h - 2p,\, h + 2p] \times [k,\, k + p]$ y lanzamos puntos uniformes dentro de él. Un punto cae en la región $\mathcal{R}$ si está por encima de la parábola ($v \ge k + \tfrac{(u-h)^2}{4p}$). Como la proporción de puntos que caen dentro estima la proporción del área,
+
+$$\text{Área} \approx A_{\text{rectángulo}} \cdot \frac{\text{puntos dentro}}{N}.$$
+
+```{python}
+rng = np.random.default_rng(SEMILLA)
+
+u_min, u_max = h - 2*p, h + 2*p
+v_min, v_max = k, k + p
+area_rect = (u_max - u_min) * (v_max - v_min)
+
+pu = rng.uniform(u_min, u_max, N)
+pv = rng.uniform(v_min, v_max, N)
+dentro = pv >= k + (pu - h)**2 / (4*p)
+
+estimacion = area_rect * dentro.mean()
+exacta = float(area_exacta)
+
+print(f"Área del rectángulo: {area_rect:.6f}")
+print(f"Puntos dentro de la región: {dentro.sum():,} de {N:,}")
+print(f"Estimación Monte Carlo: {estimacion:.6f}")
+print(f"Valor exacto:           {exacta:.6f}")
+print(f"Error absoluto: {abs(estimacion - exacta):.2e}")
+print(f"Error relativo: {abs(estimacion - exacta) / exacta:.2%}")
+```
+
+```{python}
+#| label: fig-puntos
+#| fig-cap: "Puntos aleatorios en el rectángulo que encierra la región: los verdes caen dentro de la región (entre la parábola y el lado recto) y los grises fuera."
+
+n_graf = 3000                                   # solo graficamos una parte para que se vea claro
+uc = np.linspace(u_min, u_max, 400)
+
+fig, ax = plt.subplots(figsize=(9, 4.5))
+ax.scatter(pu[:n_graf][~dentro[:n_graf]], pv[:n_graf][~dentro[:n_graf]],
+           s=4, color="lightgray", label="Fuera")
+ax.scatter(pu[:n_graf][dentro[:n_graf]], pv[:n_graf][dentro[:n_graf]],
+           s=4, color="tab:green", label="Dentro")
+ax.plot(uc, k + (uc - h)**2 / (4*p), color="tab:blue", linewidth=2, label="Parábola")
+ax.axhline(k + p, color="tab:red", linestyle="--", label="Lado recto")
+ax.set_aspect("equal")
+ax.set_xlabel("$u$")
+ax.set_ylabel("$v$")
+ax.set_title("Método de Monte Carlo en coordenadas $(u, v)$")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), fontsize=8, ncol=4)
+plt.show()
+```
+
+La @fig-puntos muestra la idea: la fracción de puntos verdes, multiplicada por el área del rectángulo, es la estimación del área. Con $N = 100\,000$ puntos obtuvimos una estimación muy cercana al valor exacto $\tfrac1{150}$.
+## Convergencia
+
+El error de Monte Carlo disminuye al aumentar el número de puntos $N$. Como una sola estimación puede salir más cerca o más lejos del valor exacto por pura casualidad, para cada $N$ repetimos la estimación `REPS` veces y promediamos el error absoluto:
+
+```{python}
+rng_conv = np.random.default_rng(SEMILLA)
+Ns = np.unique(np.logspace(2, 6, 9).astype(int))     # 100, 316, 1 000, ..., 1 000 000
+
+error_medio = []
+for m in Ns:
+    errores = []
+    for _ in range(REPS):
+        ux = rng_conv.uniform(u_min, u_max, m)
+        vx = rng_conv.uniform(v_min, v_max, m)
+        est = area_rect * np.mean(vx >= k + (ux - h)**2 / (4*p))
+        errores.append(abs(est - exacta))
+    error_medio.append(np.mean(errores))
+error_medio = np.array(error_medio)
+
+print(f"{'N':>10} {'Error absoluto medio':>22}")
+for m, e in zip(Ns, error_medio):
+    print(f"{m:>10,} {e:>22.2e}")
+```
+
+La teoría dice que el error típico es proporcional a $1/\sqrt{N}$. Si $q$ es la fracción del rectángulo que ocupa la región, el error medio esperado es $A_{\text{rect}}\sqrt{\dfrac{q(1-q)}{N}}\sqrt{\dfrac{2}{\pi}}$. Aquí $q = \dfrac{1/150}{0.01} = \dfrac23$.
+
+```{python}
+#| label: fig-convergencia
+#| fig-cap: "Error absoluto medio de la estimación de Monte Carlo en función del número de puntos $N$ (escala logarítmica). La línea discontinua es la tendencia teórica, proporcional a $1/\\sqrt{N}$."
+
+q = exacta / area_rect
+error_teorico = area_rect * np.sqrt(q * (1 - q) / Ns) * np.sqrt(2 / np.pi)
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+ax.loglog(Ns, error_medio, "o-", color="tab:blue", label="Error medio observado")
+ax.loglog(Ns, error_teorico, "k--", label=r"Tendencia teórica $\propto 1/\sqrt{N}$")
+ax.set_xlabel("Número de puntos $N$")
+ax.set_ylabel("Error absoluto medio")
+ax.set_title("Convergencia del método de Monte Carlo")
+ax.grid(True, which="both", alpha=0.3)
+ax.legend()
+plt.show()
+```
+
+En la @fig-convergencia el error observado sigue la tendencia $1/\sqrt{N}$: para reducir el error a la décima parte hacen falta cien veces más puntos. Por eso Monte Carlo es sencillo de programar, pero lento para lograr mucha precisión.
+## Resumen
+
+| Concepto | Valor |
+|:--|:--|
+| Región | Entre la parábola y su lado recto |
+| Semilla | 2026 |
+| Puntos (estimación principal) | $100\,000$ |
+| Valor exacto | $\tfrac{1}{150} \approx 0.006667$ |
+| Convergencia | Error $\propto 1/\sqrt{N}$ |
