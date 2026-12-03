@@ -46,7 +46,35 @@
     "href": "index.html",
     "title": "Atlas de cónicas rotadas",
     "section": "",
-    "text": "#| echo: false import numpy as np import sympy as sp from funciones import x, y, u, v, coeficientes, clasificar_conica, angulo_rotacion\n\n1. Cónica, coeficientes, tipo y ángulo\nconica = 4x2 + 4xy + y2 + sp.sqrt(5)x - 1 A, B, C, D, E, F = coeficientes(conica) tipo = clasificar_conica(A, B, C) theta = angulo_rotacion(A, B, C)\n\n\n2. Rotación de ejes y forma canónica\nc = sp.simplify(sp.sqrt((1 + sp.cos(2theta)) / 2)) s = sp.simplify(sp.sqrt((1 - sp.cos(2theta)) / 2)) R = sp.Matrix([[c, -s], [s, c]]) xy_rot = R * sp.Matrix([u, v]) ec_uv = sp.expand(conica.subs({x: xy_rot[0], y: xy_rot[1]}, simultaneous=True)) v_sol = sp.solve(sp.Eq(ec_uv, 0), v)[0] a2, b2, c2 = sp.Poly(v_sol, u).all_coeffs() h = -b2 / (2a2) k = sp.simplify(v_sol.subs(u, h)) p = 1 / (4a2)\n\n\n3. Elementos en las coordenadas originales (x, y)\ndef a_xy(punto): return tuple(sp.simplify(e) for e in R * sp.Matrix(punto))\nvertice = a_xy((h, k)) foco = a_xy((h, k + p)) u_xy, v_xy = [sp.simplify(e) for e in R.T * sp.Matrix([x, y])]\n\n\n4. Monte Carlo (misma semilla y mismos parámetros que la página de simulación)\narea_exacta = 8 * p2 / 3 hf, kf, pf = float(h), float(k), float(p) rng = np.random.default_rng(2026) N = 100_000 pu = rng.uniform(hf - 2pf, hf + 2pf, N) pv = rng.uniform(kf, kf + pf, N) dentro = pv &gt;= kf + (pu - hf)2 / (4pf) area_rect = (4pf) * pf estimacion = area_rect * dentro.mean() error_rel = abs(estimacion - float(area_exacta)) / float(area_exacta)\n\n\n5. Textos para la tabla (Markdown(…) conserva el LaTeX tal cual)\nfrom IPython.display import Markdown\ndef tex(expr): return sp.latex(expr, inv_trig_style=“full”)\ndef par(punto): return rf”({tex(punto[0])}, {tex(punto[1])})”\nt_tipo = tipo t_theta = Markdown(rf”\\({tex(theta)} \\approx {float(sp.deg(theta)):.2f}°\\)“) t_canonica = Markdown(rf”\\((u-h)^2 = 4p\\,(v-k)\\), con \\(h = {tex(h)}\\), \\(k = {tex(k)}\\), \\(p = {tex(p)}\\)“) t_vertice = Markdown(rf”\\({par(vertice)}\\)“) t_foco = Markdown(rf”\\({par(foco)}\\)“) t_directriz = Markdown(rf”\\({tex(sp.Eq(v_xy, k - p))}\\)“) t_eje = Markdown(rf”\\({tex(sp.Eq(u_xy, h))}\\)“) t_area_exacta = Markdown(rf”\\({tex(area_exacta)} \\approx {float(area_exacta):.6f}\\)“) t_mc = f”{estimacion:.6f}” t_err = f”{error_rel:.2%}”"
+    "text": "Alonso Robles\nGonzalo Torres\nEmiliano Muñoz\nAlex Roque"
+  },
+  {
+    "objectID": "index.html#integrantes",
+    "href": "index.html#integrantes",
+    "title": "Atlas de cónicas rotadas",
+    "section": "",
+    "text": "Alonso Robles\nGonzalo Torres\nEmiliano Muñoz\nAlex Roque"
+  },
+  {
+    "objectID": "index.html#la-cónica-asignada",
+    "href": "index.html#la-cónica-asignada",
+    "title": "Atlas de cónicas rotadas",
+    "section": "La cónica asignada",
+    "text": "La cónica asignada\nEste sitio analiza la cónica asignada al equipo 6:\n\\[4x^2 + 4xy + y^2 + \\sqrt{5}\\,x - 1 = 0.\\]\nComo tiene término \\(xy\\), es una cónica rotada. Para estudiarla la clasificamos, giramos los ejes para eliminar ese término, obtuvimos su forma canónica y sus elementos, y comprobamos los resultados con gráficas, matrices, distancias y una simulación de Monte Carlo."
+  },
+  {
+    "objectID": "index.html#resumen-de-resultados",
+    "href": "index.html#resumen-de-resultados",
+    "title": "Atlas de cónicas rotadas",
+    "section": "Resumen de resultados",
+    "text": "Resumen de resultados\n\n\n\n\n\n\n\n\n\nResultado\nValor\n\n\n\n\nTipo de cónica\nparábola\n\n\nÁngulo de rotación\n\\(\\frac{\\arctan{\\left(\\frac{4}{3} \\right)}}{2} \\approx 26.57^\\circ\\)\n\n\nForma canónica\n\\((u-h)^2 = 4p\\,(v-k)\\), con \\(h = - \\frac{1}{5}\\), \\(k = - \\frac{6}{5}\\), \\(p = \\frac{1}{20}\\)\n\n\nVértice \\((x, y)\\)\n\\(\\left(\\frac{4 \\sqrt{5}}{25},\\ - \\frac{13 \\sqrt{5}}{25}\\right)\\)\n\n\nFoco \\((x, y)\\)\n\\(\\left(\\frac{3 \\sqrt{5}}{20},\\ - \\frac{\\sqrt{5}}{2}\\right)\\)\n\n\nDirectriz\n\\(\\frac{\\sqrt{5} \\left(- x + 2 y\\right)}{5} = - \\frac{5}{4}\\)\n\n\nEje de la parábola\n\\(\\frac{\\sqrt{5} \\left(2 x + y\\right)}{5} = - \\frac{1}{5}\\)\n\n\nÁrea exacta (parábola y lado recto)\n\\(\\frac{1}{150} \\approx 0.006667\\)\n\n\nÁrea con Monte Carlo (\\(N = 100\\,000\\))\n0.006649 (error relativo 0.26%)"
+  },
+  {
+    "objectID": "index.html#contenido-del-sitio",
+    "href": "index.html#contenido-del-sitio",
+    "title": "Atlas de cónicas rotadas",
+    "section": "Contenido del sitio",
+    "text": "Contenido del sitio\n\nAnálisis: funciones del proyecto, pruebas, clasificación, rotación, forma canónica y elementos.\nVisualización: gráfica 2D, comprobación con la matriz de rotación, lugar geométrico y gráfica 3D interactiva.\nMonte Carlo: estimación del área y estudio de convergencia.\nConclusiones: resultados, aprendizajes, distribución del trabajo y referencias.\n\nEl código completo está en el repositorio de GitHub."
   },
   {
     "objectID": "analisis.html",

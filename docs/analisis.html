@@ -228,7 +228,7 @@ window.Quarto = {
 </header>
 
 
-<div id="890be2fd" class="cell" data-execution_count="1">
+<div id="0b2ab19a" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> funciones <span class="im">import</span> (x, y, u, v, coeficientes, clasificar_conica,</span>
@@ -305,7 +305,7 @@ window.Quarto = {
 <section id="pruebas-de-las-funciones" class="level2">
 <h2 class="anchored" data-anchor-id="pruebas-de-las-funciones">Pruebas de las funciones</h2>
 <p>Antes de usar las funciones con nuestra cónica, comprobamos que funcionan con casos cuya respuesta ya conocemos:</p>
-<div id="32c21620" class="cell" data-execution_count="2">
+<div id="84d5f7b0" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># coeficientes: ecuación sencilla que se verifica a mano</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> coeficientes(<span class="dv">2</span><span class="op">*</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span><span class="op">*</span>x<span class="op">*</span>y <span class="op">-</span> y<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">5</span><span class="op">*</span>x <span class="op">-</span> <span class="dv">7</span><span class="op">*</span>y <span class="op">+</span> <span class="dv">9</span>) <span class="op">==</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">5</span>, <span class="op">-</span><span class="dv">7</span>, <span class="dv">9</span>]</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -345,7 +345,7 @@ window.Quarto = {
 <section id="coeficientes-y-clasificación" class="level3">
 <h3 class="anchored" data-anchor-id="coeficientes-y-clasificación">Coeficientes y clasificación</h3>
 <p>Comparamos la ecuación con la forma general <span class="math inline">\(Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0\)</span> y extraemos los coeficientes con la función <code>coeficientes</code>.</p>
-<div id="1d2dd5a5" class="cell" data-execution_count="3">
+<div id="9a8040b2" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>conica <span class="op">=</span> <span class="dv">4</span><span class="op">*</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">4</span><span class="op">*</span>x<span class="op">*</span>y <span class="op">+</span> y<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> sp.sqrt(<span class="dv">5</span>)<span class="op">*</span>x <span class="op">-</span> <span class="dv">1</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>A, B, C, D, E, F <span class="op">=</span> coeficientes(conica)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tipo <span class="op">=</span> clasificar_conica(A, B, C)</span>
@@ -373,7 +373,7 @@ Tipo de cónica: parábola</code></pre>
 </ul>
 <p>En nuestra cónica <span class="math inline">\(B = 4 \neq 0\)</span> y <span class="math inline">\(A = 4 \neq C = 1\)</span>, así que estamos en el <strong>tercer caso</strong>:</p>
 <p><span class="math display">\[\tan 2\theta = \frac{4}{4 - 1} = \frac{4}{3} \quad\Longrightarrow\quad \theta = \frac{1}{2}\arctan\frac{4}{3}.\]</span></p>
-<div id="85b75379" class="cell" data-execution_count="4">
+<div id="b34786ef" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> angulo_rotacion(A, B, C)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>theta, sp.N(sp.deg(theta), <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -381,7 +381,7 @@ Tipo de cónica: parábola</code></pre>
 </div>
 </div>
 <p>El ángulo es <span class="math inline">\(\theta = \tfrac12\arctan\tfrac43 \approx 26.565°\)</span>. Para usar la rotación necesitamos <span class="math inline">\(\cos\theta\)</span> y <span class="math inline">\(\operatorname{sen}\theta\)</span> exactos. SymPy no simplifica <code>cos(atan(4/3)/2)</code> directamente, así que usamos las fórmulas del ángulo medio. Como <span class="math inline">\(\theta\)</span> está entre <span class="math inline">\(0°\)</span> y <span class="math inline">\(90°\)</span>, tomamos las raíces positivas.</p>
-<div id="082e4c82" class="cell" data-execution_count="5">
+<div id="fa0c58ef" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.simplify(sp.sqrt((<span class="dv">1</span> <span class="op">+</span> sp.cos(<span class="dv">2</span><span class="op">*</span>theta)) <span class="op">/</span> <span class="dv">2</span>))</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> sp.simplify(sp.sqrt((<span class="dv">1</span> <span class="op">-</span> sp.cos(<span class="dv">2</span><span class="op">*</span>theta)) <span class="op">/</span> <span class="dv">2</span>))</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -398,7 +398,7 @@ Tipo de cónica: parábola</code></pre>
 <p>Las ecuaciones de rotación son</p>
 <p><span class="math display">\[x = u\cos\theta - v\operatorname{sen}\theta = \frac{2u - v}{\sqrt5}, \qquad y = u\operatorname{sen}\theta + v\cos\theta = \frac{u + 2v}{\sqrt5}.\]</span></p>
 <p>Sustituimos en la ecuación original y expandimos:</p>
-<div id="0dbc7a34" class="cell" data-execution_count="6">
+<div id="13cdc935" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> sp.Matrix([[c, <span class="op">-</span>s], [s, c]])</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>xy_rot <span class="op">=</span> R <span class="op">*</span> sp.Matrix([u, v])</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -415,7 +415,7 @@ Tipo de cónica: parábola</code></pre>
 <section id="forma-canónica" class="level3">
 <h3 class="anchored" data-anchor-id="forma-canónica">Forma canónica</h3>
 <p>Despejamos <span class="math inline">\(v\)</span> y completamos el cuadrado en <span class="math inline">\(u\)</span>:</p>
-<div id="18f67ac1" class="cell" data-execution_count="7">
+<div id="8c740a29" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>v_sol <span class="op">=</span> sp.solve(sp.Eq(ec_uv, <span class="dv">0</span>), v)[<span class="dv">0</span>]            <span class="co"># v = 5u² + 2u − 1</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>a2, b2, c2 <span class="op">=</span> sp.Poly(v_sol, u).all_coeffs()</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -435,7 +435,7 @@ Tipo de cónica: parábola</code></pre>
 <section id="elementos-de-la-parábola" class="level3">
 <h3 class="anchored" data-anchor-id="elementos-de-la-parábola">Elementos de la parábola</h3>
 <p>Calculamos los elementos en el sistema <span class="math inline">\((u, v)\)</span> y los regresamos al sistema original con la matriz de rotación.</p>
-<div id="af61ecc4" class="cell" data-execution_count="8">
+<div id="d34e7d90" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>foco_uv <span class="op">=</span> (h, k <span class="op">+</span> p)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>dir_uv <span class="op">=</span> k <span class="op">-</span> p</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -503,7 +503,7 @@ Tipo de cónica: parábola</code></pre>
 <section id="comprobaciones" class="level4">
 <h4 class="anchored" data-anchor-id="comprobaciones">Comprobaciones</h4>
 <p>Verificamos dos propiedades: el vértice debe cumplir la ecuación original, y cualquier punto de la parábola debe estar a la misma distancia del foco que de la directriz.</p>
-<div id="69868289" class="cell" data-execution_count="9">
+<div id="ea4a5698" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># El vértice está sobre la parábola original</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(conica.subs({x: vertice_xy[<span class="dv">0</span>], y: vertice_xy[<span class="dv">1</span>]})) <span class="op">==</span> <span class="dv">0</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>

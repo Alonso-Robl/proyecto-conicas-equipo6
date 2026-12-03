@@ -8,6 +8,7 @@ jupyter: python3
 #| echo: false
 import numpy as np
 import sympy as sp
+from IPython.display import Markdown
 from funciones import x, y, u, v, coeficientes, clasificar_conica, angulo_rotacion
 
 # 1. Cónica, coeficientes, tipo y ángulo
@@ -48,22 +49,64 @@ area_rect = (4*pf) * pf
 estimacion = area_rect * dentro.mean()
 error_rel = abs(estimacion - float(area_exacta)) / float(area_exacta)
 
-# 5. Textos para la tabla (Markdown(...) conserva el LaTeX tal cual)
-from IPython.display import Markdown
-
+# 5. Formatos para la tabla
 def tex(expr):
     return sp.latex(expr, inv_trig_style="full")
 
 def par(punto):
     return rf"\left({tex(punto[0])},\ {tex(punto[1])}\right)"
 
-t_tipo = tipo
-t_theta = Markdown(rf"${tex(theta)} \approx {float(sp.deg(theta)):.2f}°$")
-t_canonica = Markdown(rf"$(u-h)^2 = 4p\,(v-k)$, con $h = {tex(h)}$, $k = {tex(k)}$, $p = {tex(p)}$")
-t_vertice = Markdown(rf"${par(vertice)}$")
-t_foco = Markdown(rf"${par(foco)}$")
-t_directriz = Markdown(rf"${tex(sp.Eq(v_xy, k - p))}$")
-t_eje = Markdown(rf"${tex(sp.Eq(u_xy, h))}$")
-t_area_exacta = Markdown(rf"${tex(area_exacta)} \approx {float(area_exacta):.6f}$")
+t_theta = rf"${tex(theta)} \approx {float(sp.deg(theta)):.2f}^\circ$"
+t_canonica = rf"$(u-h)^2 = 4p\,(v-k)$, con $h = {tex(h)}$, $k = {tex(k)}$, $p = {tex(p)}$"
+t_vertice = rf"${par(vertice)}$"
+t_foco = rf"${par(foco)}$"
+t_directriz = rf"${tex(sp.Eq(v_xy, k - p))}$"
+t_eje = rf"${tex(sp.Eq(u_xy, h))}$"
+t_area_exacta = rf"${tex(area_exacta)} \approx {float(area_exacta):.6f}$"
 t_mc = f"{estimacion:.6f}"
 t_err = f"{error_rel:.2%}"
+```
+
+## Integrantes
+
+- Alonso Robles
+- Gonzalo Torres
+- Emiliano Muñoz
+- Alex Roque
+
+## La cónica asignada
+
+Este sitio analiza la cónica asignada al equipo 6:
+
+$$4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0.$$
+
+Como tiene término $xy$, es una cónica **rotada**. Para estudiarla la clasificamos, giramos los ejes para eliminar ese término, obtuvimos su forma canónica y sus elementos, y comprobamos los resultados con gráficas, matrices, distancias y una simulación de Monte Carlo.
+
+## Resumen de resultados
+
+```{python}
+#| echo: false
+tabla_md = f"""
+| Resultado | Valor |
+|:--|:--|
+| Tipo de cónica | {tipo} |
+| Ángulo de rotación | {t_theta} |
+| Forma canónica | {t_canonica} |
+| Vértice $(x, y)$ | {t_vertice} |
+| Foco $(x, y)$ | {t_foco} |
+| Directriz | {t_directriz} |
+| Eje de la parábola | {t_eje} |
+| Área exacta (parábola y lado recto) | {t_area_exacta} |
+| Área con Monte Carlo ($N = 100\\,000$) | {t_mc} (error relativo {t_err}) |
+"""
+Markdown(tabla_md)
+```
+
+## Contenido del sitio
+
+- [**Análisis**](analisis.qmd): funciones del proyecto, pruebas, clasificación, rotación, forma canónica y elementos.
+- [**Visualización**](visualizacion.qmd): gráfica 2D, comprobación con la matriz de rotación, lugar geométrico y gráfica 3D interactiva.
+- [**Monte Carlo**](simulacion.qmd): estimación del área y estudio de convergencia.
+- [**Conclusiones**](conclusiones.qmd): resultados, aprendizajes, distribución del trabajo y referencias.
+
+El código completo está en el [repositorio de GitHub](https://github.com/alonso-robl/proyecto-conicas-equipo6).
