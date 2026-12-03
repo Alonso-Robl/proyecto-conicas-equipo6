@@ -157,10 +157,11 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#integrantes" id="toc-integrantes" class="nav-link active" data-scroll-target="#integrantes">Integrantes</a></li>
-  <li><a href="#la-cónica-asignada" id="toc-la-cónica-asignada" class="nav-link" data-scroll-target="#la-cónica-asignada">La cónica asignada</a></li>
-  <li><a href="#resumen-de-resultados" id="toc-resumen-de-resultados" class="nav-link" data-scroll-target="#resumen-de-resultados">Resumen de resultados</a></li>
-  <li><a href="#contenido-del-sitio" id="toc-contenido-del-sitio" class="nav-link" data-scroll-target="#contenido-del-sitio">Contenido del sitio</a></li>
+  <li><a href="#cónica-coeficientes-tipo-y-ángulo" id="toc-cónica-coeficientes-tipo-y-ángulo" class="nav-link active" data-scroll-target="#cónica-coeficientes-tipo-y-ángulo">1. Cónica, coeficientes, tipo y ángulo</a></li>
+  <li><a href="#rotación-de-ejes-y-forma-canónica" id="toc-rotación-de-ejes-y-forma-canónica" class="nav-link" data-scroll-target="#rotación-de-ejes-y-forma-canónica">2. Rotación de ejes y forma canónica</a></li>
+  <li><a href="#elementos-en-las-coordenadas-originales-x-y" id="toc-elementos-en-las-coordenadas-originales-x-y" class="nav-link" data-scroll-target="#elementos-en-las-coordenadas-originales-x-y">3. Elementos en las coordenadas originales (x, y)</a></li>
+  <li><a href="#monte-carlo-misma-semilla-y-mismos-parámetros-que-la-página-de-simulación" id="toc-monte-carlo-misma-semilla-y-mismos-parámetros-que-la-página-de-simulación" class="nav-link" data-scroll-target="#monte-carlo-misma-semilla-y-mismos-parámetros-que-la-página-de-simulación">4. Monte Carlo (misma semilla y mismos parámetros que la página de simulación)</a></li>
+  <li><a href="#textos-para-la-tabla-markdown-conserva-el-latex-tal-cual" id="toc-textos-para-la-tabla-markdown-conserva-el-latex-tal-cual" class="nav-link" data-scroll-target="#textos-para-la-tabla-markdown-conserva-el-latex-tal-cual">5. Textos para la tabla (Markdown(…) conserva el LaTeX tal cual)</a></li>
   </ul>
 </nav>
     </div>
@@ -187,83 +188,30 @@ window.Quarto = {
 </header>
 
 
-<section id="integrantes" class="level2">
-<h2 class="anchored" data-anchor-id="integrantes">Integrantes</h2>
-<ul>
-<li>Alonso Robles</li>
-<li>Gonzalo Torres</li>
-<li>Emiliano Muñoz</li>
-<li>Alex Roque</li>
-</ul>
+<p>#| echo: false import numpy as np import sympy as sp from funciones import x, y, u, v, coeficientes, clasificar_conica, angulo_rotacion</p>
+<section id="cónica-coeficientes-tipo-y-ángulo" class="level1">
+<h1>1. Cónica, coeficientes, tipo y ángulo</h1>
+<p>conica = 4<em>x<strong>2 + 4<em>x</em>y + y</strong>2 + sp.sqrt(5)</em>x - 1 A, B, C, D, E, F = coeficientes(conica) tipo = clasificar_conica(A, B, C) theta = angulo_rotacion(A, B, C)</p>
 </section>
-<section id="la-cónica-asignada" class="level2">
-<h2 class="anchored" data-anchor-id="la-cónica-asignada">La cónica asignada</h2>
-<p>Este sitio analiza la cónica asignada al equipo 6:</p>
-<p><span class="math display">\[4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0.\]</span></p>
-<p>Como tiene término <span class="math inline">\(xy\)</span>, es una cónica <strong>rotada</strong>. Para estudiarla la clasificamos, giramos los ejes para eliminar ese término, obtuvimos su forma canónica y sus elementos, y comprobamos los resultados con gráficas, matrices, distancias y una simulación de Monte Carlo.</p>
+<section id="rotación-de-ejes-y-forma-canónica" class="level1">
+<h1>2. Rotación de ejes y forma canónica</h1>
+<p>c = sp.simplify(sp.sqrt((1 + sp.cos(2<em>theta)) / 2)) s = sp.simplify(sp.sqrt((1 - sp.cos(2</em>theta)) / 2)) R = sp.Matrix([[c, -s], [s, c]]) xy_rot = R * sp.Matrix([u, v]) ec_uv = sp.expand(conica.subs({x: xy_rot[0], y: xy_rot[1]}, simultaneous=True)) v_sol = sp.solve(sp.Eq(ec_uv, 0), v)[0] a2, b2, c2 = sp.Poly(v_sol, u).all_coeffs() h = -b2 / (2<em>a2) k = sp.simplify(v_sol.subs(u, h)) p = 1 / (4</em>a2)</p>
 </section>
-<section id="resumen-de-resultados" class="level2">
-<h2 class="anchored" data-anchor-id="resumen-de-resultados">Resumen de resultados</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Resultado</th>
-<th style="text-align: left;">Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Tipo de cónica</td>
-<td style="text-align: left;">parábola</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Ángulo de rotación</td>
-<td style="text-align: left;"><span class="math inline">\(\frac{\arctan{\left(\frac{4}{3} \right)}}{2} \approx 26.57°\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Forma canónica</td>
-<td style="text-align: left;"><span class="math inline">\((u-h)^2 = 4p\,(v-k)\)</span>, con <span class="math inline">\(h = - \frac{1}{5}\)</span>, <span class="math inline">\(k = - \frac{6}{5}\)</span>, <span class="math inline">\(p = \frac{1}{20}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Vértice <span class="math inline">\((x, y)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\left(\frac{4 \sqrt{5}}{25},\ - \frac{13 \sqrt{5}}{25}\right)\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Foco <span class="math inline">\((x, y)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\left(\frac{3 \sqrt{5}}{20},\ - \frac{\sqrt{5}}{2}\right)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Directriz</td>
-<td style="text-align: left;"><span class="math inline">\(\frac{\sqrt{5} \left(- x + 2 y\right)}{5} = - \frac{5}{4}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Eje de la parábola</td>
-<td style="text-align: left;"><span class="math inline">\(\frac{\sqrt{5} \left(2 x + y\right)}{5} = - \frac{1}{5}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Área exacta (parábola y lado recto)</td>
-<td style="text-align: left;"><span class="math inline">\(\frac{1}{150} \approx 0.006667\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Área con Monte Carlo (<span class="math inline">\(N = 100\,000\)</span>)</td>
-<td style="text-align: left;">0.006649 (error relativo 0.26%)</td>
-</tr>
-</tbody>
-</table>
+<section id="elementos-en-las-coordenadas-originales-x-y" class="level1">
+<h1>3. Elementos en las coordenadas originales (x, y)</h1>
+<p>def a_xy(punto): return tuple(sp.simplify(e) for e in R * sp.Matrix(punto))</p>
+<p>vertice = a_xy((h, k)) foco = a_xy((h, k + p)) u_xy, v_xy = [sp.simplify(e) for e in R.T * sp.Matrix([x, y])]</p>
 </section>
-<section id="contenido-del-sitio" class="level2">
-<h2 class="anchored" data-anchor-id="contenido-del-sitio">Contenido del sitio</h2>
-<ul>
-<li><a href="./analisis.html"><strong>Análisis</strong></a>: funciones del proyecto, pruebas, clasificación, rotación, forma canónica y elementos.</li>
-<li><a href="./visualizacion.html"><strong>Visualización</strong></a>: gráfica 2D, comprobación con la matriz de rotación, lugar geométrico y gráfica 3D interactiva.</li>
-<li><a href="./simulacion.html"><strong>Monte Carlo</strong></a>: estimación del área y estudio de convergencia.</li>
-<li><a href="./conclusiones.html"><strong>Conclusiones</strong></a>: resultados, aprendizajes, distribución del trabajo y referencias.</li>
-</ul>
-<p>El código completo está en el <a href="https://github.com/alonso-robl/proyecto-conicas-equipo6">repositorio de GitHub</a>.</p>
+<section id="monte-carlo-misma-semilla-y-mismos-parámetros-que-la-página-de-simulación" class="level1">
+<h1>4. Monte Carlo (misma semilla y mismos parámetros que la página de simulación)</h1>
+<p>area_exacta = 8 * p<strong>2 / 3 hf, kf, pf = float(h), float(k), float(p) rng = np.random.default_rng(2026) N = 100_000 pu = rng.uniform(hf - 2<em>pf, hf + 2</em>pf, N) pv = rng.uniform(kf, kf + pf, N) dentro = pv &gt;= kf + (pu - hf)</strong>2 / (4<em>pf) area_rect = (4</em>pf) * pf estimacion = area_rect * dentro.mean() error_rel = abs(estimacion - float(area_exacta)) / float(area_exacta)</p>
+</section>
+<section id="textos-para-la-tabla-markdown-conserva-el-latex-tal-cual" class="level1">
+<h1>5. Textos para la tabla (Markdown(…) conserva el LaTeX tal cual)</h1>
+<p>from IPython.display import Markdown</p>
+<p>def tex(expr): return sp.latex(expr, inv_trig_style=“full”)</p>
+<p>def par(punto): return rf”({tex(punto[0])},&nbsp;{tex(punto[1])})”</p>
+<p>t_tipo = tipo t_theta = Markdown(rf”<span class="math inline">\({tex(theta)} \approx {float(sp.deg(theta)):.2f}°\)</span>“) t_canonica = Markdown(rf”<span class="math inline">\((u-h)^2 = 4p\,(v-k)\)</span>, con <span class="math inline">\(h = {tex(h)}\)</span>, <span class="math inline">\(k = {tex(k)}\)</span>, <span class="math inline">\(p = {tex(p)}\)</span>“) t_vertice = Markdown(rf”<span class="math inline">\({par(vertice)}\)</span>“) t_foco = Markdown(rf”<span class="math inline">\({par(foco)}\)</span>“) t_directriz = Markdown(rf”<span class="math inline">\({tex(sp.Eq(v_xy, k - p))}\)</span>“) t_eje = Markdown(rf”<span class="math inline">\({tex(sp.Eq(u_xy, h))}\)</span>“) t_area_exacta = Markdown(rf”<span class="math inline">\({tex(area_exacta)} \approx {float(area_exacta):.6f}\)</span>“) t_mc = f”{estimacion:.6f}” t_err = f”{error_rel:.2%}”</p>
 
 
 </section>
