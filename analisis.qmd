@@ -174,7 +174,7 @@ vertice_xy, foco_xy, directriz_xy, eje_xy
 ```
 
 | Elemento | En $(u, v)$ | En $(x, y)$ |
-|:-------------------|:------------------------:|:------------------------:|
+|:---|:--:|:--:|
 | Vértice | $\left(-\tfrac15,\ -\tfrac65\right)$ | $\left(\tfrac{4\sqrt5}{25},\ -\tfrac{13\sqrt5}{25}\right)$ |
 | Foco | $\left(-\tfrac15,\ -\tfrac{23}{20}\right)$ | $\left(\tfrac{3\sqrt5}{20},\ -\tfrac{\sqrt5}{2}\right)$ |
 | Directriz | $v = -\tfrac54$ | $x - 2y = \tfrac{5\sqrt5}{4}$ |
