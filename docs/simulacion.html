@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,13 +12,10 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -77,10 +74,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -110,7 +107,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -139,6 +136,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -224,13 +222,10 @@ window.Quarto = {
 </header>
 
 
-<div id="dad2dd17" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Code</summary>
+<div id="a7b90276" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 </div>
 <section id="planteamiento" class="level2">
 <h2 class="anchored" data-anchor-id="planteamiento">Planteamiento</h2>
@@ -242,9 +237,7 @@ window.Quarto = {
 <section id="parámetros-de-la-simulación" class="level3">
 <h3 class="anchored" data-anchor-id="parámetros-de-la-simulación">Parámetros de la simulación</h3>
 <p>Para que el resultado sea <strong>reproducible</strong> fijamos una semilla y el número de puntos.</p>
-<div id="f912ddaf" class="cell" data-execution_count="2">
-<details class="code-fold">
-<summary>Code</summary>
+<div id="55d04f1f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SEMILLA <span class="op">=</span> <span class="dv">2026</span>            <span class="co"># semilla del generador de números aleatorios</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">100_000</span>               <span class="co"># puntos de la estimación principal</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>REPS <span class="op">=</span> <span class="dv">30</span>                 <span class="co"># repeticiones por cada N en el estudio de convergencia</span></span>
@@ -254,7 +247,6 @@ window.Quarto = {
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Semilla: </span><span class="sc">{</span>SEMILLA<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Puntos en la estimación principal: </span><span class="sc">{</span>N<span class="sc">:,}</span><span class="ss">"</span>)</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Repeticiones por cada N en la convergencia: </span><span class="sc">{</span>REPS<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Semilla: 2026
 Puntos en la estimación principal: 100,000
@@ -267,9 +259,7 @@ Repeticiones por cada N en la convergencia: 30</code></pre>
 <h2 class="anchored" data-anchor-id="valor-exacto">Valor exacto</h2>
 <p>Con SymPy calculamos el área exacta como una integral:</p>
 <p><span class="math display">\[\text{Área} = \int_{h-2p}^{h+2p} \left[ (k + p) - \left( k + \frac{(u-h)^2}{4p} \right) \right] du.\]</span></p>
-<div id="faa871da" class="cell" data-execution_count="3">
-<details class="code-fold">
-<summary>Code</summary>
+<div id="b2cc180e" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>hs, ks, ps <span class="op">=</span> sp.Rational(<span class="op">-</span><span class="dv">1</span>, <span class="dv">5</span>), sp.Rational(<span class="op">-</span><span class="dv">6</span>, <span class="dv">5</span>), sp.Rational(<span class="dv">1</span>, <span class="dv">20</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>uu <span class="op">=</span> sp.symbols(<span class="st">"u"</span>, real<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -277,7 +267,6 @@ Repeticiones por cada N en la convergencia: 30</code></pre>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>area_exacta <span class="op">=</span> sp.integrate(integrando, (uu, hs <span class="op">-</span> <span class="dv">2</span><span class="op">*</span>ps, hs <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>ps))</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>area_exacta, <span class="bu">float</span>(area_exacta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>(1/150, 0.006666666666666667)</code></pre>
 </div>
@@ -285,9 +274,7 @@ Repeticiones por cada N en la convergencia: 30</code></pre>
 <p>El resultado es <span class="math inline">\(\dfrac{1}{150} \approx 0.006667\)</span>. En general, para cualquier parábola, el área entre la curva y su lado recto es <span class="math inline">\(\dfrac{8p^2}{3}\)</span>, y con <span class="math inline">\(p = \tfrac1{20}\)</span> da lo mismo. ## Estimación con Monte Carlo</p>
 <p>Encerramos la región en un <strong>rectángulo</strong> <span class="math inline">\([h - 2p,\, h + 2p] \times [k,\, k + p]\)</span> y lanzamos puntos uniformes dentro de él. Un punto cae en la región <span class="math inline">\(\mathcal{R}\)</span> si está por encima de la parábola (<span class="math inline">\(v \ge k + \tfrac{(u-h)^2}{4p}\)</span>). Como la proporción de puntos que caen dentro estima la proporción del área,</p>
 <p><span class="math display">\[\text{Área} \approx A_{\text{rectángulo}} \cdot \frac{\text{puntos dentro}}{N}.\]</span></p>
-<div id="1ac1ce4e" class="cell" data-execution_count="4">
-<details class="code-fold">
-<summary>Code</summary>
+<div id="160b0ff0" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>u_min, u_max <span class="op">=</span> h <span class="op">-</span> <span class="dv">2</span><span class="op">*</span>p, h <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>p</span>
@@ -307,7 +294,6 @@ Repeticiones por cada N en la convergencia: 30</code></pre>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Valor exacto:           </span><span class="sc">{</span>exacta<span class="sc">:.6f}</span><span class="ss">"</span>)</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Error absoluto: </span><span class="sc">{</span><span class="bu">abs</span>(estimacion <span class="op">-</span> exacta)<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Error relativo: </span><span class="sc">{</span><span class="bu">abs</span>(estimacion <span class="op">-</span> exacta) <span class="op">/</span> exacta<span class="sc">:.2%}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Área del rectángulo: 0.010000
 Puntos dentro de la región: 66,490 de 100,000
@@ -318,8 +304,6 @@ Error relativo: 0.26%</code></pre>
 </div>
 </div>
 <div id="cell-fig-puntos" class="cell" data-execution_count="5">
-<details class="code-fold">
-<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n_graf <span class="op">=</span> <span class="dv">3000</span>                                   <span class="co"># solo graficamos una parte para que se vea claro</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>uc <span class="op">=</span> np.linspace(u_min, u_max, <span class="dv">400</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -336,7 +320,6 @@ Error relativo: 0.26%</code></pre>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Método de Monte Carlo en coordenadas $(u, v)$"</span>)</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.3</span>), fontsize<span class="op">=</span><span class="dv">8</span>, ncol<span class="op">=</span><span class="dv">4</span>)</span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output cell-output-display">
 <div id="fig-puntos" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -352,9 +335,7 @@ Figure&nbsp;1: Puntos aleatorios en el rectángulo que encierra la región: los 
 </div>
 <p>La <a href="#fig-puntos" class="quarto-xref">Figure&nbsp;1</a> muestra la idea: la fracción de puntos verdes, multiplicada por el área del rectángulo, es la estimación del área. Con <span class="math inline">\(N = 100\,000\)</span> puntos obtuvimos una estimación muy cercana al valor exacto <span class="math inline">\(\tfrac1{150}\)</span>. ## Convergencia</p>
 <p>El error de Monte Carlo disminuye al aumentar el número de puntos <span class="math inline">\(N\)</span>. Como una sola estimación puede salir más cerca o más lejos del valor exacto por pura casualidad, para cada <span class="math inline">\(N\)</span> repetimos la estimación <code>REPS</code> veces y promediamos el error absoluto:</p>
-<div id="9659a7f0" class="cell" data-execution_count="6">
-<details class="code-fold">
-<summary>Code</summary>
+<div id="f0e2bff6" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rng_conv <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.unique(np.logspace(<span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">9</span>).astype(<span class="bu">int</span>))     <span class="co"># 100, 316, 1 000, ..., 1 000 000</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -372,7 +353,6 @@ Figure&nbsp;1: Puntos aleatorios en el rectángulo que encierra la región: los 
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'N'</span><span class="sc">:&gt;10}</span><span class="ss"> </span><span class="sc">{</span><span class="st">'Error absoluto medio'</span><span class="sc">:&gt;22}</span><span class="ss">"</span>)</span>
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, e <span class="kw">in</span> <span class="bu">zip</span>(Ns, error_medio):</span>
 <span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>m<span class="sc">:&gt;10,}</span><span class="ss"> </span><span class="sc">{</span>e<span class="sc">:&gt;22.2e}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>         N   Error absoluto medio
        100               3.72e-04
@@ -388,8 +368,6 @@ Figure&nbsp;1: Puntos aleatorios en el rectángulo que encierra la región: los 
 </div>
 <p>La teoría dice que el error típico es proporcional a <span class="math inline">\(1/\sqrt{N}\)</span>. Si <span class="math inline">\(q\)</span> es la fracción del rectángulo que ocupa la región, el error medio esperado es <span class="math inline">\(A_{\text{rect}}\sqrt{\dfrac{q(1-q)}{N}}\sqrt{\dfrac{2}{\pi}}\)</span>. Aquí <span class="math inline">\(q = \dfrac{1/150}{0.01} = \dfrac23\)</span>.</p>
 <div id="cell-fig-convergencia" class="cell" data-execution_count="7">
-<details class="code-fold">
-<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> exacta <span class="op">/</span> area_rect</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>error_teorico <span class="op">=</span> area_rect <span class="op">*</span> np.sqrt(q <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> q) <span class="op">/</span> Ns) <span class="op">*</span> np.sqrt(<span class="dv">2</span> <span class="op">/</span> np.pi)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -402,7 +380,6 @@ Figure&nbsp;1: Puntos aleatorios en el rectángulo que encierra la región: los 
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output cell-output-display">
 <div id="fig-convergencia" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">

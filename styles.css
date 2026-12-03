@@ -1,1 +1,33 @@
-/* css styles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap');
+
+:root {
+  --azul: #1f4e79;
+  --rojo: #c0392b;
+}
+
+h1, h2, h3, .title {
+  font-family: 'Poppins', sans-serif;
+  color: var(--azul);
+}
+
+h2 {
+  border-bottom: 2px solid var(--azul);
+  padding-bottom: 0.2rem;
+}
+
+a {
+  color: var(--rojo);
+}
+
+.navbar {
+  background-color: var(--azul) !important;
+}
+
+.quarto-figure img {
+  border-radius: 6px;
+}
+
+table {
+  margin-left: auto;
+  margin-right: auto;
+}
