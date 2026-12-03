@@ -87,7 +87,7 @@ Como tiene término $xy$, es una cónica **rotada**. Para estudiarla la clasific
 ## Resumen de resultados
 
 | Resultado | Valor |
-|:--|:--|
+|:---|:---|
 | Tipo de cónica | `{python} t_tipo` |
 | Ángulo de rotación | `{python} t_theta` |
 | Forma canónica | `{python} t_canonica` |

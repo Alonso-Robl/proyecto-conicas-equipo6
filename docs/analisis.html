@@ -228,24 +228,11 @@ window.Quarto = {
 </header>
 
 
-<div id="a297481f" class="cell" data-execution_count="1">
+<div id="813c9f51" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> funciones <span class="im">import</span> (x, y, u, v, coeficientes, clasificar_conica,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                       angulo_rotacion, matriz_rotacion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">ModuleNotFoundError</span>                       Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[1]</span><span class="ansi-green-fg">, line 2</span>
-<span class="ansi-green-fg">      1</span> <span style="font-weight:bold;color:rgb(0,135,0)">import</span><span style="color:rgb(188,188,188)"> </span><span class="ansi-blue-fg ansi-bold">numpy</span><span style="color:rgb(188,188,188)"> </span><span style="font-weight:bold;color:rgb(0,135,0)">as</span><span style="color:rgb(188,188,188)"> </span><span class="ansi-blue-fg ansi-bold">np</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> <span style="font-weight:bold;color:rgb(0,135,0)">import</span><span style="color:rgb(188,188,188)"> </span><span class="ansi-blue-fg ansi-bold">sympy</span><span style="color:rgb(188,188,188)"> </span><span style="font-weight:bold;color:rgb(0,135,0)">as</span><span style="color:rgb(188,188,188)"> </span><span class="ansi-blue-fg ansi-bold">sp</span>
-<span class="ansi-green-fg">      3</span> <span style="font-weight:bold;color:rgb(0,135,0)">from</span><span style="color:rgb(188,188,188)"> </span><span class="ansi-blue-fg ansi-bold">funciones</span><span style="color:rgb(188,188,188)"> </span><span style="font-weight:bold;color:rgb(0,135,0)">import</span> (x, y, u, v, coeficientes, clasificar_conica,
-<span class="ansi-green-fg">      4</span>                        angulo_rotacion, matriz_rotacion)
-
-<span class="ansi-red-fg">ModuleNotFoundError</span>: No module named 'sympy'</pre>
-</div>
-</div>
 </div>
 <section id="funciones-del-proyecto" class="level2">
 <h2 class="anchored" data-anchor-id="funciones-del-proyecto">Funciones del proyecto</h2>
@@ -318,7 +305,7 @@ window.Quarto = {
 <section id="pruebas-de-las-funciones" class="level2">
 <h2 class="anchored" data-anchor-id="pruebas-de-las-funciones">Pruebas de las funciones</h2>
 <p>Antes de usar las funciones con nuestra cónica, comprobamos que funcionan con casos cuya respuesta ya conocemos:</p>
-<div id="5ff54e26" class="cell" data-execution_count="2">
+<div id="2139541f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># coeficientes: ecuación sencilla que se verifica a mano</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> coeficientes(<span class="dv">2</span><span class="op">*</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span><span class="op">*</span>x<span class="op">*</span>y <span class="op">-</span> y<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">5</span><span class="op">*</span>x <span class="op">-</span> <span class="dv">7</span><span class="op">*</span>y <span class="op">+</span> <span class="dv">9</span>) <span class="op">==</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">5</span>, <span class="op">-</span><span class="dv">7</span>, <span class="dv">9</span>]</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -345,18 +332,8 @@ window.Quarto = {
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(matriz_rotacion(np.pi <span class="op">/</span> <span class="dv">2</span>) <span class="op">@</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>]), [<span class="dv">0</span>, <span class="dv">1</span>])</span>
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"✅ Todas las pruebas pasan"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[2]</span><span class="ansi-green-fg">, line 2</span>
-<span class="ansi-green-fg">      1</span> <span style="font-style:italic;color:rgb(95,135,135)"># coeficientes: ecuación sencilla que se verifica a mano</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> <span style="font-weight:bold;color:rgb(0,135,0)">assert</span> <span class="ansi-yellow-bg">coeficientes</span>(<span class="ansi-green-fg">2</span>*x**<span class="ansi-green-fg">2</span> + <span class="ansi-green-fg">3</span>*x*y - y**<span class="ansi-green-fg">2</span> + <span class="ansi-green-fg">5</span>*x - <span class="ansi-green-fg">7</span>*y + <span class="ansi-green-fg">9</span>) == [<span class="ansi-green-fg">2</span>, <span class="ansi-green-fg">3</span>, -<span class="ansi-green-fg">1</span>, <span class="ansi-green-fg">5</span>, -<span class="ansi-green-fg">7</span>, <span class="ansi-green-fg">9</span>]
-<span class="ansi-green-fg">      4</span> <span style="font-style:italic;color:rgb(95,135,135)"># clasificar_conica</span>
-<span class="ansi-green-fg">      5</span> <span style="font-weight:bold;color:rgb(0,135,0)">assert</span> clasificar_conica(<span class="ansi-green-fg">9</span>, <span class="ansi-green-fg">0</span>, <span class="ansi-green-fg">4</span>) == <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">elipse</span><span class="ansi-yellow-fg">"</span>       <span style="font-style:italic;color:rgb(95,135,135)"># 9x² + 4y² - 36 = 0</span>
-
-<span class="ansi-red-fg">NameError</span>: name 'coeficientes' is not defined</pre>
-</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>✅ Todas las pruebas pasan</code></pre>
 </div>
 </div>
 </section>
@@ -368,25 +345,18 @@ window.Quarto = {
 <section id="coeficientes-y-clasificación" class="level3">
 <h3 class="anchored" data-anchor-id="coeficientes-y-clasificación">Coeficientes y clasificación</h3>
 <p>Comparamos la ecuación con la forma general <span class="math inline">\(Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0\)</span> y extraemos los coeficientes con la función <code>coeficientes</code>.</p>
-<div id="8fed1500" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>conica <span class="op">=</span> <span class="dv">4</span><span class="op">*</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">4</span><span class="op">*</span>x<span class="op">*</span>y <span class="op">+</span> y<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> sp.sqrt(<span class="dv">5</span>)<span class="op">*</span>x <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>A, B, C, D, E, F <span class="op">=</span> coeficientes(conica)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>tipo <span class="op">=</span> clasificar_conica(A, B, C)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"A = </span><span class="sc">{</span>A<span class="sc">}</span><span class="ss">, B = </span><span class="sc">{</span>B<span class="sc">}</span><span class="ss">, C = </span><span class="sc">{</span>C<span class="sc">}</span><span class="ss">, D = </span><span class="sc">{</span>D<span class="sc">}</span><span class="ss">, E = </span><span class="sc">{</span>E<span class="sc">}</span><span class="ss">, F = </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Discriminante B² - 4AC ="</span>, B<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">4</span><span class="op">*</span>A<span class="op">*</span>C)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tipo de cónica:"</span>, tipo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[3]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> conica = <span class="ansi-green-fg">4</span>*<span class="ansi-yellow-bg">x</span>**<span class="ansi-green-fg">2</span> + <span class="ansi-green-fg">4</span>*x*y + y**<span class="ansi-green-fg">2</span> + sp.sqrt(<span class="ansi-green-fg">5</span>)*x - <span class="ansi-green-fg">1</span>
-<span class="ansi-green-fg">      2</span> A, B, C, D, E, F = coeficientes(conica)
-<span class="ansi-green-fg">      3</span> tipo = clasificar_conica(A, B, C)
-
-<span class="ansi-red-fg">NameError</span>: name 'x' is not defined</pre>
-</div>
+<div id="495bb483" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>conica <span class="op">=</span> <span class="dv">4</span><span class="op">*</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">4</span><span class="op">*</span>x<span class="op">*</span>y <span class="op">+</span> y<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> sp.sqrt(<span class="dv">5</span>)<span class="op">*</span>x <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>A, B, C, D, E, F <span class="op">=</span> coeficientes(conica)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tipo <span class="op">=</span> clasificar_conica(A, B, C)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"A = </span><span class="sc">{</span>A<span class="sc">}</span><span class="ss">, B = </span><span class="sc">{</span>B<span class="sc">}</span><span class="ss">, C = </span><span class="sc">{</span>C<span class="sc">}</span><span class="ss">, D = </span><span class="sc">{</span>D<span class="sc">}</span><span class="ss">, E = </span><span class="sc">{</span>E<span class="sc">}</span><span class="ss">, F = </span><span class="sc">{</span>F<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Discriminante B² - 4AC ="</span>, B<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">4</span><span class="op">*</span>A<span class="op">*</span>C)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Tipo de cónica:"</span>, tipo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>A = 4, B = 4, C = 1, D = sqrt(5), E = 0, F = -1
+Discriminante B² - 4AC = 0
+Tipo de cónica: parábola</code></pre>
 </div>
 </div>
 <p>Los coeficientes son <span class="math inline">\(A = 4\)</span>, <span class="math inline">\(B = 4\)</span>, <span class="math inline">\(C = 1\)</span>, <span class="math inline">\(D = \sqrt{5}\)</span>, <span class="math inline">\(E = 0\)</span> y <span class="math inline">\(F = -1\)</span>. El discriminante es</p>
@@ -403,39 +373,22 @@ window.Quarto = {
 </ul>
 <p>En nuestra cónica <span class="math inline">\(B = 4 \neq 0\)</span> y <span class="math inline">\(A = 4 \neq C = 1\)</span>, así que estamos en el <strong>tercer caso</strong>:</p>
 <p><span class="math display">\[\tan 2\theta = \frac{4}{4 - 1} = \frac{4}{3} \quad\Longrightarrow\quad \theta = \frac{1}{2}\arctan\frac{4}{3}.\]</span></p>
-<div id="921b2dad" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> angulo_rotacion(A, B, C)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>theta, sp.N(sp.deg(theta), <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[4]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> theta = <span class="ansi-yellow-bg">angulo_rotacion</span>(A, B, C)
-<span class="ansi-green-fg">      2</span> theta, sp.N(sp.deg(theta), <span class="ansi-green-fg">5</span>)
-
-<span class="ansi-red-fg">NameError</span>: name 'angulo_rotacion' is not defined</pre>
-</div>
+<div id="efafc4c8" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> angulo_rotacion(A, B, C)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>theta, sp.N(sp.deg(theta), <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>(atan(4/3)/2, 26.565)</code></pre>
 </div>
 </div>
 <p>El ángulo es <span class="math inline">\(\theta = \tfrac12\arctan\tfrac43 \approx 26.565°\)</span>. Para usar la rotación necesitamos <span class="math inline">\(\cos\theta\)</span> y <span class="math inline">\(\operatorname{sen}\theta\)</span> exactos. SymPy no simplifica <code>cos(atan(4/3)/2)</code> directamente, así que usamos las fórmulas del ángulo medio. Como <span class="math inline">\(\theta\)</span> está entre <span class="math inline">\(0°\)</span> y <span class="math inline">\(90°\)</span>, tomamos las raíces positivas.</p>
-<div id="6f32e1e6" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.simplify(sp.sqrt((<span class="dv">1</span> <span class="op">+</span> sp.cos(<span class="dv">2</span><span class="op">*</span>theta)) <span class="op">/</span> <span class="dv">2</span>))</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> sp.simplify(sp.sqrt((<span class="dv">1</span> <span class="op">-</span> sp.cos(<span class="dv">2</span><span class="op">*</span>theta)) <span class="op">/</span> <span class="dv">2</span>))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(s <span class="op">/</span> c) <span class="op">==</span> sp.Rational(<span class="dv">1</span>, <span class="dv">2</span>)   <span class="co"># tan θ = 1/2</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>c, s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[5]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> c = <span class="ansi-yellow-bg">sp</span>.simplify(sp.sqrt((<span class="ansi-green-fg">1</span> + sp.cos(<span class="ansi-green-fg">2</span>*theta)) / <span class="ansi-green-fg">2</span>))
-<span class="ansi-green-fg">      2</span> s = sp.simplify(sp.sqrt((<span class="ansi-green-fg">1</span> - sp.cos(<span class="ansi-green-fg">2</span>*theta)) / <span class="ansi-green-fg">2</span>))
-<span class="ansi-green-fg">      4</span> <span style="font-weight:bold;color:rgb(0,135,0)">assert</span> sp.simplify(s / c) == sp.Rational(<span class="ansi-green-fg">1</span>, <span class="ansi-green-fg">2</span>)   <span style="font-style:italic;color:rgb(95,135,135)"># tan θ = 1/2</span>
-
-<span class="ansi-red-fg">NameError</span>: name 'sp' is not defined</pre>
-</div>
+<div id="f99da39b" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.simplify(sp.sqrt((<span class="dv">1</span> <span class="op">+</span> sp.cos(<span class="dv">2</span><span class="op">*</span>theta)) <span class="op">/</span> <span class="dv">2</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> sp.simplify(sp.sqrt((<span class="dv">1</span> <span class="op">-</span> sp.cos(<span class="dv">2</span><span class="op">*</span>theta)) <span class="op">/</span> <span class="dv">2</span>))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(s <span class="op">/</span> c) <span class="op">==</span> sp.Rational(<span class="dv">1</span>, <span class="dv">2</span>)   <span class="co"># tan θ = 1/2</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>c, s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>(2*sqrt(5)/5, sqrt(5)/5)</code></pre>
 </div>
 </div>
 <p>Resulta <span class="math inline">\(\cos\theta = \tfrac{2\sqrt5}{5}\)</span> y <span class="math inline">\(\operatorname{sen}\theta = \tfrac{\sqrt5}{5}\)</span>, por lo que <span class="math inline">\(\tan\theta = \tfrac12\)</span>.</p>
@@ -445,23 +398,14 @@ window.Quarto = {
 <p>Las ecuaciones de rotación son</p>
 <p><span class="math display">\[x = u\cos\theta - v\operatorname{sen}\theta = \frac{2u - v}{\sqrt5}, \qquad y = u\operatorname{sen}\theta + v\cos\theta = \frac{u + 2v}{\sqrt5}.\]</span></p>
 <p>Sustituimos en la ecuación original y expandimos:</p>
-<div id="ae6ee7ba" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> sp.Matrix([[c, <span class="op">-</span>s], [s, c]])</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>xy_rot <span class="op">=</span> R <span class="op">*</span> sp.Matrix([u, v])</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>ec_uv <span class="op">=</span> sp.expand(conica.subs({x: xy_rot[<span class="dv">0</span>], y: xy_rot[<span class="dv">1</span>]}, simultaneous<span class="op">=</span><span class="va">True</span>))</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>sp.Eq(ec_uv, <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[6]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> R = <span class="ansi-yellow-bg">sp</span>.Matrix([[c, -s], [s, c]])
-<span class="ansi-green-fg">      2</span> xy_rot = R * sp.Matrix([u, v])
-<span class="ansi-green-fg">      4</span> ec_uv = sp.expand(conica.subs({x: xy_rot[<span class="ansi-green-fg">0</span>], y: xy_rot[<span class="ansi-green-fg">1</span>]}, simultaneous=<span style="font-weight:bold;color:rgb(0,135,0)">True</span>))
-
-<span class="ansi-red-fg">NameError</span>: name 'sp' is not defined</pre>
-</div>
+<div id="4e6a3800" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> sp.Matrix([[c, <span class="op">-</span>s], [s, c]])</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>xy_rot <span class="op">=</span> R <span class="op">*</span> sp.Matrix([u, v])</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>ec_uv <span class="op">=</span> sp.expand(conica.subs({x: xy_rot[<span class="dv">0</span>], y: xy_rot[<span class="dv">1</span>]}, simultaneous<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>sp.Eq(ec_uv, <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
+<p><span class="math inline">\(\displaystyle 5 u^{2} + 2 u - v - 1 = 0\)</span></p>
 </div>
 </div>
 <p>La ecuación en los ejes girados es</p>
@@ -471,26 +415,17 @@ window.Quarto = {
 <section id="forma-canónica" class="level3">
 <h3 class="anchored" data-anchor-id="forma-canónica">Forma canónica</h3>
 <p>Despejamos <span class="math inline">\(v\)</span> y completamos el cuadrado en <span class="math inline">\(u\)</span>:</p>
-<div id="e867db68" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>v_sol <span class="op">=</span> sp.solve(sp.Eq(ec_uv, <span class="dv">0</span>), v)[<span class="dv">0</span>]            <span class="co"># v = 5u² + 2u − 1</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>a2, b2, c2 <span class="op">=</span> sp.Poly(v_sol, u).all_coeffs()</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="op">-</span>b2 <span class="op">/</span> (<span class="dv">2</span><span class="op">*</span>a2)                                    <span class="co"># u del vértice</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> sp.simplify(v_sol.subs(u, h))                   <span class="co"># v del vértice</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>a2)                                      <span class="co"># parámetro de la parábola</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>v_sol, (h, k, p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[7]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> v_sol = <span class="ansi-yellow-bg">sp</span>.solve(sp.Eq(ec_uv, <span class="ansi-green-fg">0</span>), v)[<span class="ansi-green-fg">0</span>]            <span style="font-style:italic;color:rgb(95,135,135)"># v = 5u² + 2u − 1</span>
-<span class="ansi-green-fg">      2</span> a2, b2, c2 = sp.Poly(v_sol, u).all_coeffs()
-<span class="ansi-green-fg">      4</span> h = -b2 / (<span class="ansi-green-fg">2</span>*a2)                                    <span style="font-style:italic;color:rgb(95,135,135)"># u del vértice</span>
-
-<span class="ansi-red-fg">NameError</span>: name 'sp' is not defined</pre>
-</div>
+<div id="bca14212" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>v_sol <span class="op">=</span> sp.solve(sp.Eq(ec_uv, <span class="dv">0</span>), v)[<span class="dv">0</span>]            <span class="co"># v = 5u² + 2u − 1</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>a2, b2, c2 <span class="op">=</span> sp.Poly(v_sol, u).all_coeffs()</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="op">-</span>b2 <span class="op">/</span> (<span class="dv">2</span><span class="op">*</span>a2)                                    <span class="co"># u del vértice</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> sp.simplify(v_sol.subs(u, h))                   <span class="co"># v del vértice</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">4</span><span class="op">*</span>a2)                                      <span class="co"># parámetro de la parábola</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>v_sol, (h, k, p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<pre><code>(5*u**2 + 2*u - 1, (-1/5, -6/5, 1/20))</code></pre>
 </div>
 </div>
 <p>Con <span class="math inline">\(h = -\tfrac15\)</span>, <span class="math inline">\(k = -\tfrac65\)</span> y <span class="math inline">\(p = \tfrac1{20}\)</span>, la ecuación queda en la forma canónica</p>
@@ -500,33 +435,27 @@ window.Quarto = {
 <section id="elementos-de-la-parábola" class="level3">
 <h3 class="anchored" data-anchor-id="elementos-de-la-parábola">Elementos de la parábola</h3>
 <p>Calculamos los elementos en el sistema <span class="math inline">\((u, v)\)</span> y los regresamos al sistema original con la matriz de rotación.</p>
-<div id="7ca31a4c" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>foco_uv <span class="op">=</span> (h, k <span class="op">+</span> p)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>dir_uv <span class="op">=</span> k <span class="op">-</span> p</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> a_xy(punto):</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Pasa un punto (u, v) a coordenadas originales (x, y)."""</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">tuple</span>(sp.simplify(e) <span class="cf">for</span> e <span class="kw">in</span> R <span class="op">*</span> sp.Matrix(punto))</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>vertice_xy <span class="op">=</span> a_xy((h, k))</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>foco_xy <span class="op">=</span> a_xy(foco_uv)</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>u_xy, v_xy <span class="op">=</span> [sp.simplify(e) <span class="cf">for</span> e <span class="kw">in</span> R.T <span class="op">*</span> sp.Matrix([x, y])]</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>directriz_xy <span class="op">=</span> sp.Eq(v_xy, dir_uv)</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>eje_xy <span class="op">=</span> sp.Eq(u_xy, h)</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>vertice_xy, foco_xy, directriz_xy, eje_xy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[8]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> foco_uv = (<span class="ansi-yellow-bg">h</span>, k + p)
-<span class="ansi-green-fg">      2</span> dir_uv = k - p
-<span class="ansi-green-fg">      4</span> <span style="font-weight:bold;color:rgb(0,135,0)">def</span><span style="color:rgb(188,188,188)"> </span><span class="ansi-blue-fg">a_xy</span>(punto):
-
-<span class="ansi-red-fg">NameError</span>: name 'h' is not defined</pre>
-</div>
+<div id="42e439de" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>foco_uv <span class="op">=</span> (h, k <span class="op">+</span> p)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>dir_uv <span class="op">=</span> k <span class="op">-</span> p</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> a_xy(punto):</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Pasa un punto (u, v) a coordenadas originales (x, y)."""</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">tuple</span>(sp.simplify(e) <span class="cf">for</span> e <span class="kw">in</span> R <span class="op">*</span> sp.Matrix(punto))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>vertice_xy <span class="op">=</span> a_xy((h, k))</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>foco_xy <span class="op">=</span> a_xy(foco_uv)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>u_xy, v_xy <span class="op">=</span> [sp.simplify(e) <span class="cf">for</span> e <span class="kw">in</span> R.T <span class="op">*</span> sp.Matrix([x, y])]</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>directriz_xy <span class="op">=</span> sp.Eq(v_xy, dir_uv)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>eje_xy <span class="op">=</span> sp.Eq(u_xy, h)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>vertice_xy, foco_xy, directriz_xy, eje_xy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>((4*sqrt(5)/25, -13*sqrt(5)/25),
+ (3*sqrt(5)/20, -sqrt(5)/2),
+ Eq(sqrt(5)*(-x + 2*y)/5, -5/4),
+ Eq(sqrt(5)*(2*x + y)/5, -1/5))</code></pre>
 </div>
 </div>
 <table class="caption-top table">
@@ -574,29 +503,19 @@ window.Quarto = {
 <section id="comprobaciones" class="level4">
 <h4 class="anchored" data-anchor-id="comprobaciones">Comprobaciones</h4>
 <p>Verificamos dos propiedades: el vértice debe cumplir la ecuación original, y cualquier punto de la parábola debe estar a la misma distancia del foco que de la directriz.</p>
-<div id="c47997ba" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># El vértice está sobre la parábola original</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(conica.subs({x: vertice_xy[<span class="dv">0</span>], y: vertice_xy[<span class="dv">1</span>]})) <span class="op">==</span> <span class="dv">0</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Un punto cualquiera de la parábola equidista del foco y de la directriz</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> (<span class="dv">1</span>, v_sol.subs(u, <span class="dv">1</span>))</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>dist_foco <span class="op">=</span> sp.sqrt((P[<span class="dv">0</span>] <span class="op">-</span> foco_uv[<span class="dv">0</span>])<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (P[<span class="dv">1</span>] <span class="op">-</span> foco_uv[<span class="dv">1</span>])<span class="op">**</span><span class="dv">2</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>dist_dir <span class="op">=</span> <span class="bu">abs</span>(P[<span class="dv">1</span>] <span class="op">-</span> dir_uv)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(dist_foco <span class="op">-</span> dist_dir) <span class="op">==</span> <span class="dv">0</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"✅ Elementos verificados"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[9]</span><span class="ansi-green-fg">, line 2</span>
-<span class="ansi-green-fg">      1</span> <span style="font-style:italic;color:rgb(95,135,135)"># El vértice está sobre la parábola original</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> <span style="font-weight:bold;color:rgb(0,135,0)">assert</span> <span class="ansi-yellow-bg">sp</span>.simplify(conica.subs({x: vertice_xy[<span class="ansi-green-fg">0</span>], y: vertice_xy[<span class="ansi-green-fg">1</span>]})) == <span class="ansi-green-fg">0</span>
-<span class="ansi-green-fg">      4</span> <span style="font-style:italic;color:rgb(95,135,135)"># Un punto cualquiera de la parábola equidista del foco y de la directriz</span>
-<span class="ansi-green-fg">      5</span> P = (<span class="ansi-green-fg">1</span>, v_sol.subs(u, <span class="ansi-green-fg">1</span>))
-
-<span class="ansi-red-fg">NameError</span>: name 'sp' is not defined</pre>
-</div>
+<div id="d96536ee" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># El vértice está sobre la parábola original</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(conica.subs({x: vertice_xy[<span class="dv">0</span>], y: vertice_xy[<span class="dv">1</span>]})) <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Un punto cualquiera de la parábola equidista del foco y de la directriz</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> (<span class="dv">1</span>, v_sol.subs(u, <span class="dv">1</span>))</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>dist_foco <span class="op">=</span> sp.sqrt((P[<span class="dv">0</span>] <span class="op">-</span> foco_uv[<span class="dv">0</span>])<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (P[<span class="dv">1</span>] <span class="op">-</span> foco_uv[<span class="dv">1</span>])<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>dist_dir <span class="op">=</span> <span class="bu">abs</span>(P[<span class="dv">1</span>] <span class="op">-</span> dir_uv)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(dist_foco <span class="op">-</span> dist_dir) <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"✅ Elementos verificados"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>✅ Elementos verificados</code></pre>
 </div>
 </div>
 </section>
