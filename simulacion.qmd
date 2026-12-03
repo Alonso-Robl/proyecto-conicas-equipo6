@@ -36,6 +36,7 @@ print(f"Semilla: {SEMILLA}")
 print(f"Puntos en la estimación principal: {N:,}")
 print(f"Repeticiones por cada N en la convergencia: {REPS}")
 ```
+
 ## Valor exacto
 
 Con SymPy calculamos el área exacta como una integral:
@@ -53,7 +54,8 @@ area_exacta, float(area_exacta)
 ```
 
 El resultado es $\dfrac{1}{150} \approx 0.006667$. En general, para cualquier parábola, el área entre la curva y su lado recto es $\dfrac{8p^2}{3}$, y con $p = \tfrac1{20}$ da lo mismo.
-## Estimación con Monte Carlo
+
+\## Estimación con Monte Carlo
 
 Encerramos la región en un **rectángulo** $[h - 2p,\, h + 2p] \times [k,\, k + p]$ y lanzamos puntos uniformes dentro de él. Un punto cae en la región $\mathcal{R}$ si está por encima de la parábola ($v \ge k + \tfrac{(u-h)^2}{4p}$). Como la proporción de puntos que caen dentro estima la proporción del área,
 
@@ -104,7 +106,8 @@ plt.show()
 ```
 
 La @fig-puntos muestra la idea: la fracción de puntos verdes, multiplicada por el área del rectángulo, es la estimación del área. Con $N = 100\,000$ puntos obtuvimos una estimación muy cercana al valor exacto $\tfrac1{150}$.
-## Convergencia
+
+\## Convergencia
 
 El error de Monte Carlo disminuye al aumentar el número de puntos $N$. Como una sola estimación puede salir más cerca o más lejos del valor exacto por pura casualidad, para cada $N$ repetimos la estimación `REPS` veces y promediamos el error absoluto:
 
@@ -149,12 +152,13 @@ plt.show()
 ```
 
 En la @fig-convergencia el error observado sigue la tendencia $1/\sqrt{N}$: para reducir el error a la décima parte hacen falta cien veces más puntos. Por eso Monte Carlo es sencillo de programar, pero lento para lograr mucha precisión.
-## Resumen
 
-| Concepto | Valor |
-|:--|:--|
-| Región | Entre la parábola y su lado recto |
-| Semilla | 2026 |
-| Puntos (estimación principal) | $100\,000$ |
-| Valor exacto | $\tfrac{1}{150} \approx 0.006667$ |
-| Convergencia | Error $\propto 1/\sqrt{N}$ |
+\## Resumen
+
+| Concepto                      | Valor                             |
+|:------------------------------|:----------------------------------|
+| Región                        | Entre la parábola y su lado recto |
+| Semilla                       | 2026                              |
+| Puntos (estimación principal) | $100\,000$                        |
+| Valor exacto                  | $\tfrac{1}{150} \approx 0.006667$ |
+| Convergencia                  | Error $\propto 1/\sqrt{N}$        |

@@ -222,7 +222,7 @@ window.Quarto = {
 </header>
 
 
-<div id="a7b90276" class="cell" data-execution_count="1">
+<div id="037cc196" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -237,7 +237,7 @@ window.Quarto = {
 <section id="parámetros-de-la-simulación" class="level3">
 <h3 class="anchored" data-anchor-id="parámetros-de-la-simulación">Parámetros de la simulación</h3>
 <p>Para que el resultado sea <strong>reproducible</strong> fijamos una semilla y el número de puntos.</p>
-<div id="55d04f1f" class="cell" data-execution_count="2">
+<div id="b5e2e2f9" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SEMILLA <span class="op">=</span> <span class="dv">2026</span>            <span class="co"># semilla del generador de números aleatorios</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">100_000</span>               <span class="co"># puntos de la estimación principal</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>REPS <span class="op">=</span> <span class="dv">30</span>                 <span class="co"># repeticiones por cada N en el estudio de convergencia</span></span>
@@ -259,7 +259,7 @@ Repeticiones por cada N en la convergencia: 30</code></pre>
 <h2 class="anchored" data-anchor-id="valor-exacto">Valor exacto</h2>
 <p>Con SymPy calculamos el área exacta como una integral:</p>
 <p><span class="math display">\[\text{Área} = \int_{h-2p}^{h+2p} \left[ (k + p) - \left( k + \frac{(u-h)^2}{4p} \right) \right] du.\]</span></p>
-<div id="b2cc180e" class="cell" data-execution_count="3">
+<div id="f607870f" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>hs, ks, ps <span class="op">=</span> sp.Rational(<span class="op">-</span><span class="dv">1</span>, <span class="dv">5</span>), sp.Rational(<span class="op">-</span><span class="dv">6</span>, <span class="dv">5</span>), sp.Rational(<span class="dv">1</span>, <span class="dv">20</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>uu <span class="op">=</span> sp.symbols(<span class="st">"u"</span>, real<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -271,10 +271,11 @@ Repeticiones por cada N en la convergencia: 30</code></pre>
 <pre><code>(1/150, 0.006666666666666667)</code></pre>
 </div>
 </div>
-<p>El resultado es <span class="math inline">\(\dfrac{1}{150} \approx 0.006667\)</span>. En general, para cualquier parábola, el área entre la curva y su lado recto es <span class="math inline">\(\dfrac{8p^2}{3}\)</span>, y con <span class="math inline">\(p = \tfrac1{20}\)</span> da lo mismo. ## Estimación con Monte Carlo</p>
+<p>El resultado es <span class="math inline">\(\dfrac{1}{150} \approx 0.006667\)</span>. En general, para cualquier parábola, el área entre la curva y su lado recto es <span class="math inline">\(\dfrac{8p^2}{3}\)</span>, y con <span class="math inline">\(p = \tfrac1{20}\)</span> da lo mismo.</p>
+<p>## Estimación con Monte Carlo</p>
 <p>Encerramos la región en un <strong>rectángulo</strong> <span class="math inline">\([h - 2p,\, h + 2p] \times [k,\, k + p]\)</span> y lanzamos puntos uniformes dentro de él. Un punto cae en la región <span class="math inline">\(\mathcal{R}\)</span> si está por encima de la parábola (<span class="math inline">\(v \ge k + \tfrac{(u-h)^2}{4p}\)</span>). Como la proporción de puntos que caen dentro estima la proporción del área,</p>
 <p><span class="math display">\[\text{Área} \approx A_{\text{rectángulo}} \cdot \frac{\text{puntos dentro}}{N}.\]</span></p>
-<div id="160b0ff0" class="cell" data-execution_count="4">
+<div id="e7b5e883" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>u_min, u_max <span class="op">=</span> h <span class="op">-</span> <span class="dv">2</span><span class="op">*</span>p, h <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>p</span>
@@ -333,9 +334,10 @@ Figure&nbsp;1: Puntos aleatorios en el rectángulo que encierra la región: los 
 </div>
 </div>
 </div>
-<p>La <a href="#fig-puntos" class="quarto-xref">Figure&nbsp;1</a> muestra la idea: la fracción de puntos verdes, multiplicada por el área del rectángulo, es la estimación del área. Con <span class="math inline">\(N = 100\,000\)</span> puntos obtuvimos una estimación muy cercana al valor exacto <span class="math inline">\(\tfrac1{150}\)</span>. ## Convergencia</p>
+<p>La <a href="#fig-puntos" class="quarto-xref">Figure&nbsp;1</a> muestra la idea: la fracción de puntos verdes, multiplicada por el área del rectángulo, es la estimación del área. Con <span class="math inline">\(N = 100\,000\)</span> puntos obtuvimos una estimación muy cercana al valor exacto <span class="math inline">\(\tfrac1{150}\)</span>.</p>
+<p>## Convergencia</p>
 <p>El error de Monte Carlo disminuye al aumentar el número de puntos <span class="math inline">\(N\)</span>. Como una sola estimación puede salir más cerca o más lejos del valor exacto por pura casualidad, para cada <span class="math inline">\(N\)</span> repetimos la estimación <code>REPS</code> veces y promediamos el error absoluto:</p>
-<div id="f0e2bff6" class="cell" data-execution_count="6">
+<div id="b38ec452" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rng_conv <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.unique(np.logspace(<span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">9</span>).astype(<span class="bu">int</span>))     <span class="co"># 100, 316, 1 000, ..., 1 000 000</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -393,7 +395,8 @@ Figure&nbsp;2: Error absoluto medio de la estimación de Monte Carlo en función
 </div>
 </div>
 </div>
-<p>En la <a href="#fig-convergencia" class="quarto-xref">Figure&nbsp;2</a> el error observado sigue la tendencia <span class="math inline">\(1/\sqrt{N}\)</span>: para reducir el error a la décima parte hacen falta cien veces más puntos. Por eso Monte Carlo es sencillo de programar, pero lento para lograr mucha precisión. ## Resumen</p>
+<p>En la <a href="#fig-convergencia" class="quarto-xref">Figure&nbsp;2</a> el error observado sigue la tendencia <span class="math inline">\(1/\sqrt{N}\)</span>: para reducir el error a la décima parte hacen falta cien veces más puntos. Por eso Monte Carlo es sencillo de programar, pero lento para lograr mucha precisión.</p>
+<p>## Resumen</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
