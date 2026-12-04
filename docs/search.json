@@ -42,6 +42,41 @@
     "text": "La cónica en 3D\nLa parábola es la curva de nivel \\(0\\) de la superficie \\(z = F(x, y)\\), donde \\(F(x, y) = 4x^2 + 4xy + y^2 + \\sqrt{5}\\,x - 1\\). Es decir, es la intersección de esa superficie con el plano \\(z = 0\\).\n\nimport base64\nfrom IPython.display import Markdown\n\ngx = np.linspace(-3, 3, 70)\ngy = np.linspace(-3, 4, 80)\nGX, GY = np.meshgrid(gx, gy)\nGZ = f(GX, GY)\n\ncurva = np.vstack([girada, np.zeros(girada.shape[1])])   # puntos (x, y, 0) de la parábola\n\nfig3d = go.Figure()\nfig3d.add_trace(go.Surface(x=GX, y=GY, z=GZ, colorscale=\"Viridis\", opacity=0.75,\n                           showscale=False, showlegend=True, name=\"z = F(x, y)\"))\nfig3d.add_trace(go.Surface(x=GX, y=GY, z=np.zeros_like(GX),\n                           colorscale=[[0, \"gray\"], [1, \"gray\"]], opacity=0.3,\n                           showscale=False, showlegend=True, name=\"Plano z = 0\"))\nfig3d.add_trace(go.Scatter3d(x=curva[0], y=curva[1], z=curva[2], mode=\"lines\",\n                             line=dict(color=\"red\", width=6), name=\"Parábola (z = 0)\"))\nfig3d.update_layout(\n    title=\"La parábola como curva de nivel 0 de z = F(x, y)\",\n    scene=dict(xaxis_title=\"x\", yaxis_title=\"y\", zaxis_title=\"z\",\n               zaxis=dict(range=[-10, 40])),\n    height=600,\n    legend=dict(x=0.02, y=0.98),\n)\n\n# La figura interactiva se incrusta en un iframe: así Plotly no interfiere con las fórmulas de la página\nhtml_3d = fig3d.to_html(full_html=True, include_plotlyjs=\"cdn\")\nb64 = base64.b64encode(html_3d.encode(\"utf-8\")).decode(\"ascii\")\nMarkdown(f'&lt;iframe src=\"data:text/html;base64,{b64}\" width=\"100%\" height=\"650\" style=\"border:0;\"&gt;&lt;/iframe&gt;')\n\n\n\n\n\n\n\nFigure 4: Superficie \\(z = F(x, y)\\), plano \\(z = 0\\) y su intersección: la parábola (línea roja).\n\n\n\n\nEn la Figure 4 la superficie \\(z = F(x, y)\\) corta al plano \\(z = 0\\) justo a lo largo de la parábola (línea roja). Puedes girar la figura con el mouse para verlo desde distintos ángulos. Los puntos donde la superficie está por debajo del plano son los que cumplen \\(F(x, y) &lt; 0\\), y los que están por encima cumplen \\(F(x, y) &gt; 0\\)."
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Atlas de cónicas rotadas",
+    "section": "",
+    "text": "Alonso Robles\nGonzalo Torres\nEmiliano Muñoz\nAlex Roque"
+  },
+  {
+    "objectID": "index.html#integrantes",
+    "href": "index.html#integrantes",
+    "title": "Atlas de cónicas rotadas",
+    "section": "",
+    "text": "Alonso Robles\nGonzalo Torres\nEmiliano Muñoz\nAlex Roque"
+  },
+  {
+    "objectID": "index.html#la-cónica-asignada",
+    "href": "index.html#la-cónica-asignada",
+    "title": "Atlas de cónicas rotadas",
+    "section": "La cónica asignada",
+    "text": "La cónica asignada\nEste sitio analiza la cónica asignada al equipo 6:\n\\[4x^2 + 4xy + y^2 + \\sqrt{5}\\,x - 1 = 0.\\]\nComo tiene término \\(xy\\), es una cónica rotada. Para estudiarla la clasificamos, giramos los ejes para eliminar ese término, obtuvimos su forma canónica y sus elementos, y comprobamos los resultados con gráficas, matrices, distancias y una simulación de Monte Carlo."
+  },
+  {
+    "objectID": "index.html#resumen-de-resultados",
+    "href": "index.html#resumen-de-resultados",
+    "title": "Atlas de cónicas rotadas",
+    "section": "Resumen de resultados",
+    "text": "Resumen de resultados\n\n\n\n\n\n\n\n\n\nResultado\nValor\n\n\n\n\nTipo de cónica\nparábola\n\n\nÁngulo de rotación\n\\(\\frac{\\arctan{\\left(\\frac{4}{3} \\right)}}{2} \\approx 26.57^\\circ\\)\n\n\nForma canónica\n\\((u-h)^2 = 4p\\,(v-k)\\), con \\(h = - \\frac{1}{5}\\), \\(k = - \\frac{6}{5}\\), \\(p = \\frac{1}{20}\\)\n\n\nVértice \\((x, y)\\)\n\\(\\left(\\frac{4 \\sqrt{5}}{25},\\ - \\frac{13 \\sqrt{5}}{25}\\right)\\)\n\n\nFoco \\((x, y)\\)\n\\(\\left(\\frac{3 \\sqrt{5}}{20},\\ - \\frac{\\sqrt{5}}{2}\\right)\\)\n\n\nDirectriz\n\\(\\frac{\\sqrt{5} \\left(- x + 2 y\\right)}{5} = - \\frac{5}{4}\\)\n\n\nEje de la parábola\n\\(\\frac{\\sqrt{5} \\left(2 x + y\\right)}{5} = - \\frac{1}{5}\\)\n\n\nÁrea exacta (parábola y lado recto)\n\\(\\frac{1}{150} \\approx 0.006667\\)\n\n\nÁrea con Monte Carlo (\\(N = 100\\,000\\))\n0.006649 (error relativo 0.26%)"
+  },
+  {
+    "objectID": "index.html#contenido-del-sitio",
+    "href": "index.html#contenido-del-sitio",
+    "title": "Atlas de cónicas rotadas",
+    "section": "Contenido del sitio",
+    "text": "Contenido del sitio\n\nAnálisis: funciones del proyecto, pruebas, clasificación, rotación, forma canónica y elementos.\nVisualización: gráfica 2D, comprobación con la matriz de rotación, lugar geométrico y gráfica 3D interactiva.\nMonte Carlo: estimación del área y estudio de convergencia.\nConclusiones: resultados, aprendizajes, distribución del trabajo y referencias.\n\nEl código completo está en el repositorio de GitHub."
+  },
+  {
     "objectID": "analisis.html",
     "href": "analisis.html",
     "title": "Análisis algebraico",

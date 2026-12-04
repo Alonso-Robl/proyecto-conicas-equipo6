@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Atlas de cónicas: equipo 6</title>
+<title>Atlas de cónicas rotadas – Atlas de cónicas: equipo 6</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -74,6 +74,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -126,17 +155,125 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#integrantes" id="toc-integrantes" class="nav-link active" data-scroll-target="#integrantes">Integrantes</a></li>
+  <li><a href="#la-cónica-asignada" id="toc-la-cónica-asignada" class="nav-link" data-scroll-target="#la-cónica-asignada">La cónica asignada</a></li>
+  <li><a href="#resumen-de-resultados" id="toc-resumen-de-resultados" class="nav-link" data-scroll-target="#resumen-de-resultados">Resumen de resultados</a></li>
+  <li><a href="#contenido-del-sitio" id="toc-contenido-del-sitio" class="nav-link" data-scroll-target="#contenido-del-sitio">Contenido del sitio</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Atlas de cónicas rotadas</h1>
+<p class="subtitle lead">Equipo 6</p>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
+</header>
 
+
+<section id="integrantes" class="level2">
+<h2 class="anchored" data-anchor-id="integrantes">Integrantes</h2>
+<ul>
+<li>Alonso Robles</li>
+<li>Gonzalo Torres</li>
+<li>Emiliano Muñoz</li>
+<li>Alex Roque</li>
+</ul>
+</section>
+<section id="la-cónica-asignada" class="level2">
+<h2 class="anchored" data-anchor-id="la-cónica-asignada">La cónica asignada</h2>
+<p>Este sitio analiza la cónica asignada al equipo 6:</p>
+<p><span class="math display">\[4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0.\]</span></p>
+<p>Como tiene término <span class="math inline">\(xy\)</span>, es una cónica <strong>rotada</strong>. Para estudiarla la clasificamos, giramos los ejes para eliminar ese término, obtuvimos su forma canónica y sus elementos, y comprobamos los resultados con gráficas, matrices, distancias y una simulación de Monte Carlo.</p>
+</section>
+<section id="resumen-de-resultados" class="level2">
+<h2 class="anchored" data-anchor-id="resumen-de-resultados">Resumen de resultados</h2>
+<div id="42cc1d44" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="2">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Resultado</th>
+<th style="text-align: left;">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Tipo de cónica</td>
+<td style="text-align: left;">parábola</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ángulo de rotación</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\arctan{\left(\frac{4}{3} \right)}}{2} \approx 26.57^\circ\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Forma canónica</td>
+<td style="text-align: left;"><span class="math inline">\((u-h)^2 = 4p\,(v-k)\)</span>, con <span class="math inline">\(h = - \frac{1}{5}\)</span>, <span class="math inline">\(k = - \frac{6}{5}\)</span>, <span class="math inline">\(p = \frac{1}{20}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vértice <span class="math inline">\((x, y)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\left(\frac{4 \sqrt{5}}{25},\ - \frac{13 \sqrt{5}}{25}\right)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Foco <span class="math inline">\((x, y)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\left(\frac{3 \sqrt{5}}{20},\ - \frac{\sqrt{5}}{2}\right)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Directriz</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\sqrt{5} \left(- x + 2 y\right)}{5} = - \frac{5}{4}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Eje de la parábola</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\sqrt{5} \left(2 x + y\right)}{5} = - \frac{1}{5}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Área exacta (parábola y lado recto)</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{150} \approx 0.006667\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Área con Monte Carlo (<span class="math inline">\(N = 100\,000\)</span>)</td>
+<td style="text-align: left;">0.006649 (error relativo 0.26%)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="contenido-del-sitio" class="level2">
+<h2 class="anchored" data-anchor-id="contenido-del-sitio">Contenido del sitio</h2>
+<ul>
+<li><a href="./analisis.html"><strong>Análisis</strong></a>: funciones del proyecto, pruebas, clasificación, rotación, forma canónica y elementos.</li>
+<li><a href="./visualizacion.html"><strong>Visualización</strong></a>: gráfica 2D, comprobación con la matriz de rotación, lugar geométrico y gráfica 3D interactiva.</li>
+<li><a href="./simulacion.html"><strong>Monte Carlo</strong></a>: estimación del área y estudio de convergencia.</li>
+<li><a href="./conclusiones.html"><strong>Conclusiones</strong></a>: resultados, aprendizajes, distribución del trabajo y referencias.</li>
+</ul>
+<p>El código completo está en el <a href="https://github.com/alonso-robl/proyecto-conicas-equipo6">repositorio de GitHub</a>.</p>
+
+
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

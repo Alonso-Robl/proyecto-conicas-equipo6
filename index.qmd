@@ -1,0 +1,112 @@
+---
+title: "Atlas de cónicas rotadas"
+subtitle: "Equipo 6"
+jupyter: python3
+---
+
+```{python}
+#| echo: false
+import numpy as np
+import sympy as sp
+from IPython.display import Markdown
+from funciones import x, y, u, v, coeficientes, clasificar_conica, angulo_rotacion
+
+# 1. Cónica, coeficientes, tipo y ángulo
+conica = 4*x**2 + 4*x*y + y**2 + sp.sqrt(5)*x - 1
+A, B, C, D, E, F = coeficientes(conica)
+tipo = clasificar_conica(A, B, C)
+theta = angulo_rotacion(A, B, C)
+
+# 2. Rotación de ejes y forma canónica
+c = sp.simplify(sp.sqrt((1 + sp.cos(2*theta)) / 2))
+s = sp.simplify(sp.sqrt((1 - sp.cos(2*theta)) / 2))
+R = sp.Matrix([[c, -s], [s, c]])
+xy_rot = R * sp.Matrix([u, v])
+ec_uv = sp.expand(conica.subs({x: xy_rot[0], y: xy_rot[1]}, simultaneous=True))
+v_sol = sp.solve(sp.Eq(ec_uv, 0), v)[0]
+a2, b2, c2 = sp.Poly(v_sol, u).all_coeffs()
+h = -b2 / (2*a2)
+k = sp.simplify(v_sol.subs(u, h))
+p = 1 / (4*a2)
+
+# 3. Elementos en las coordenadas originales (x, y)
+def a_xy(punto):
+    return tuple(sp.simplify(e) for e in R * sp.Matrix(punto))
+
+vertice = a_xy((h, k))
+foco = a_xy((h, k + p))
+u_xy, v_xy = [sp.simplify(e) for e in R.T * sp.Matrix([x, y])]
+
+# 4. Monte Carlo (misma semilla y mismos parámetros que la página de simulación)
+area_exacta = 8 * p**2 / 3
+hf, kf, pf = float(h), float(k), float(p)
+rng = np.random.default_rng(2026)
+N = 100_000
+pu = rng.uniform(hf - 2*pf, hf + 2*pf, N)
+pv = rng.uniform(kf, kf + pf, N)
+dentro = pv >= kf + (pu - hf)**2 / (4*pf)
+area_rect = (4*pf) * pf
+estimacion = area_rect * dentro.mean()
+error_rel = abs(estimacion - float(area_exacta)) / float(area_exacta)
+
+# 5. Formatos para la tabla
+def tex(expr):
+    return sp.latex(expr, inv_trig_style="full")
+
+def par(punto):
+    return rf"\left({tex(punto[0])},\ {tex(punto[1])}\right)"
+
+t_theta = rf"${tex(theta)} \approx {float(sp.deg(theta)):.2f}^\circ$"
+t_canonica = rf"$(u-h)^2 = 4p\,(v-k)$, con $h = {tex(h)}$, $k = {tex(k)}$, $p = {tex(p)}$"
+t_vertice = rf"${par(vertice)}$"
+t_foco = rf"${par(foco)}$"
+t_directriz = rf"${tex(sp.Eq(v_xy, k - p))}$"
+t_eje = rf"${tex(sp.Eq(u_xy, h))}$"
+t_area_exacta = rf"${tex(area_exacta)} \approx {float(area_exacta):.6f}$"
+t_mc = f"{estimacion:.6f}"
+t_err = f"{error_rel:.2%}"
+```
+
+## Integrantes
+
+- Alonso Robles
+- Gonzalo Torres
+- Emiliano Muñoz
+- Alex Roque
+
+## La cónica asignada
+
+Este sitio analiza la cónica asignada al equipo 6:
+
+$$4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0.$$
+
+Como tiene término $xy$, es una cónica **rotada**. Para estudiarla la clasificamos, giramos los ejes para eliminar ese término, obtuvimos su forma canónica y sus elementos, y comprobamos los resultados con gráficas, matrices, distancias y una simulación de Monte Carlo.
+
+## Resumen de resultados
+
+```{python}
+#| echo: false
+tabla_md = f"""
+| Resultado | Valor |
+|:--|:--|
+| Tipo de cónica | {tipo} |
+| Ángulo de rotación | {t_theta} |
+| Forma canónica | {t_canonica} |
+| Vértice $(x, y)$ | {t_vertice} |
+| Foco $(x, y)$ | {t_foco} |
+| Directriz | {t_directriz} |
+| Eje de la parábola | {t_eje} |
+| Área exacta (parábola y lado recto) | {t_area_exacta} |
+| Área con Monte Carlo ($N = 100\\,000$) | {t_mc} (error relativo {t_err}) |
+"""
+Markdown(tabla_md)
+```
+
+## Contenido del sitio
+
+- [**Análisis**](analisis.qmd): funciones del proyecto, pruebas, clasificación, rotación, forma canónica y elementos.
+- [**Visualización**](visualizacion.qmd): gráfica 2D, comprobación con la matriz de rotación, lugar geométrico y gráfica 3D interactiva.
+- [**Monte Carlo**](simulacion.qmd): estimación del área y estudio de convergencia.
+- [**Conclusiones**](conclusiones.qmd): resultados, aprendizajes, distribución del trabajo y referencias.
+
+El código completo está en el [repositorio de GitHub](https://github.com/alonso-robl/proyecto-conicas-equipo6).
