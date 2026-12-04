@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -39,10 +42,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-92404dd89b1444827012a9e3a58cda88.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,6 +74,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -123,8 +155,18 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#resultados-principales" id="toc-resultados-principales" class="nav-link active" data-scroll-target="#resultados-principales">Resultados principales</a></li>
+  <li><a href="#qué-aprendimos" id="toc-qué-aprendimos" class="nav-link" data-scroll-target="#qué-aprendimos">Qué aprendimos</a></li>
+  <li><a href="#distribución-del-trabajo" id="toc-distribución-del-trabajo" class="nav-link" data-scroll-target="#distribución-del-trabajo">Distribución del trabajo</a></li>
+  <li><a href="#uso-de-inteligencia-artificial" id="toc-uso-de-inteligencia-artificial" class="nav-link" data-scroll-target="#uso-de-inteligencia-artificial">Uso de inteligencia artificial</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -148,8 +190,81 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="resultados-principales" class="level2">
+<h2 class="anchored" data-anchor-id="resultados-principales">Resultados principales</h2>
+<p>La cónica asignada al equipo 6, <span class="math inline">\(4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0\)</span>, resultó ser una <strong>parábola</strong> rotada.</p>
+<ul>
+<li><strong>Clasificación:</strong> el discriminante <span class="math inline">\(B^2 - 4AC = 16 - 16 = 0\)</span> indica una parábola. Como <span class="math inline">\(A \neq C\)</span> y <span class="math inline">\(B \neq 0\)</span>, el ángulo sale de <span class="math inline">\(\tan 2\theta = \dfrac{B}{A - C}\)</span>, con <span class="math inline">\(\theta = \tfrac12\arctan\tfrac43 \approx 26.57°\)</span>.</li>
+<li><strong>Forma canónica:</strong> al rotar los ejes y completar el cuadrado obtuvimos <span class="math inline">\(\left(u + \tfrac15\right)^2 = \tfrac15\left(v + \tfrac65\right)\)</span>, con vértice, foco, directriz, eje y parámetro <span class="math inline">\(p = \tfrac1{20}\)</span> calculados con SymPy.</li>
+<li><strong>Matriz de rotación:</strong> las ecuaciones de rotación vistas en clase son el producto de la matriz de rotación por el vector <span class="math inline">\((u, v)\)</span>. Al girar la forma canónica con NumPy, el error máximo respecto de la parábola original fue del orden de <span class="math inline">\(10^{-15}\)</span> (solo redondeo). Con un ángulo equivocado el error fue de <span class="math inline">\(\approx 6.85\)</span>, lo que confirmó nuestra estrategia para el ángulo.</li>
+<li><strong>Lugar geométrico:</strong> en 400 puntos de la parábola, la distancia al foco coincidió con la distancia a la directriz con una diferencia del orden de <span class="math inline">\(10^{-15}\)</span>.</li>
+<li><strong>Monte Carlo:</strong> el área entre la parábola y su lado recto vale exactamente <span class="math inline">\(\tfrac{1}{150}\)</span> (<span class="math inline">\(\tfrac{8p^2}{3}\)</span>). Con <span class="math inline">\(N = 100\,000\)</span> puntos y la semilla <span class="math inline">\(2026\)</span> estimamos <span class="math inline">\(0.006649\)</span>, con un error relativo de <span class="math inline">\(0.26\%\)</span>. El error disminuye como <span class="math inline">\(1/\sqrt{N}\)</span>.</li>
+<li><strong>Gráfica 3D:</strong> la parábola es la intersección de la superficie <span class="math inline">\(z = F(x, y)\)</span> con el plano <span class="math inline">\(z = 0\)</span>, es decir, su curva de nivel <span class="math inline">\(0\)</span>.</li>
+</ul>
+</section>
+<section id="qué-aprendimos" class="level2">
+<h2 class="anchored" data-anchor-id="qué-aprendimos">Qué aprendimos</h2>
+<ul>
+<li><strong>Lo exacto y lo numérico se complementan.</strong> SymPy nos dio resultados exactos (como <span class="math inline">\(\tfrac{1}{150}\)</span> o <span class="math inline">\(\tfrac{4\sqrt5}{25}\)</span>) y NumPy nos permitió comprobarlos en muchos puntos y medir el error.</li>
+<li><strong>Un código que corre no siempre es un código correcto.</strong> En <code>funciones.py</code> había errores silenciosos, como la fracción invertida en el ángulo. Las pruebas con <code>assert</code> y las comprobaciones numéricas fueron las que los detectaron.</li>
+<li><strong>Los tipos de datos importan.</strong> En una gráfica, un arreglo de enteros truncó <span class="math inline">\(h\)</span> y <span class="math inline">\(k - p\)</span> y la directriz quedó en un lugar equivocado; con números decimales se corrigió.</li>
+<li><strong>Las herramientas pueden interferir entre sí.</strong> La gráfica 3D de Plotly rompía las fórmulas de la página; la resolvimos incrustándola en un iframe.</li>
+<li><strong>Trabajar en equipo con Git requiere orden.</strong> Usamos <code>git pull</code> antes de trabajar, repartimos las páginas para no pisarnos y cuidamos que <code>docs/</code> estuviera actualizado.</li>
+</ul>
+</section>
+<section id="distribución-del-trabajo" class="level2">
+<h2 class="anchored" data-anchor-id="distribución-del-trabajo">Distribución del trabajo</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Integrante</th>
+<th style="text-align: left;">Contribución</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Alonso Robles</td>
+<td style="text-align: left;">[COMPLETAR: por ejemplo, repositorio y sitio en GitHub Pages, <code>funciones.py</code> y página de análisis]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gonzalo Torres</td>
+<td style="text-align: left;">[COMPLETAR]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Emiliano Muñoz</td>
+<td style="text-align: left;">[COMPLETAR]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alex Roque</td>
+<td style="text-align: left;">[COMPLETAR]</td>
+</tr>
+</tbody>
+</table>
+<p>Todos los integrantes tienen <em>commits</em> en el repositorio.</p>
+</section>
+<section id="uso-de-inteligencia-artificial" class="level2">
+<h2 class="anchored" data-anchor-id="uso-de-inteligencia-artificial">Uso de inteligencia artificial</h2>
+<p>Usamos Claude (Anthropic) como apoyo para entender la estructura del proyecto, revisar errores de código y de configuración de Quarto, y organizar las páginas del sitio. Probamos y ejecutamos el código, verificamos los resultados con las comprobaciones de las páginas de análisis y visualización, y revisamos y explicamos con nuestras palabras cada parte para la presentación. [COMPLETAR: ajusten este párrafo para que describa cómo la usó realmente el equipo]</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ul>
+<li>Coss, E. <em>Taller de Cómputo</em>. Proyecto integrador: atlas de cónicas rotadas. <a href="https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_proyecto_integrador.html" class="uri">https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_proyecto_integrador.html</a></li>
+<li>SymPy Development Team. <em>SymPy: tutorial introductorio</em>. <a href="https://docs.sympy.org/latest/tutorials/intro-tutorial/index.html" class="uri">https://docs.sympy.org/latest/tutorials/intro-tutorial/index.html</a></li>
+<li>NumPy. <em>Documentación de NumPy</em>. <a href="https://numpy.org/doc/" class="uri">https://numpy.org/doc/</a></li>
+<li>Matplotlib. <em>Documentación de Matplotlib</em>. <a href="https://matplotlib.org/stable/" class="uri">https://matplotlib.org/stable/</a></li>
+<li>Plotly. <em>Plotly para Python</em>. <a href="https://plotly.com/python/" class="uri">https://plotly.com/python/</a></li>
+<li>Quarto. <em>Crear un sitio web</em>. <a href="https://quarto.org/docs/websites/" class="uri">https://quarto.org/docs/websites/</a></li>
+<li>Quarto. <em>Publicar en GitHub Pages</em>. <a href="https://quarto.org/docs/publishing/github-pages.html" class="uri">https://quarto.org/docs/publishing/github-pages.html</a></li>
+<li>Wikipedia. <em>Sección cónica</em>. <a href="https://es.wikipedia.org/wiki/Secci%C3%B3n_c%C3%B3nica" class="uri">https://es.wikipedia.org/wiki/Secci%C3%B3n_c%C3%B3nica</a></li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

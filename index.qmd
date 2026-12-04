@@ -1,7 +1,0 @@
----
-title: "Index"
-jupyter: python3
----
-
-```         
-```

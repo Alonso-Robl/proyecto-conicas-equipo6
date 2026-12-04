@@ -1,4 +1,48 @@
 ---
 title: "Conclusiones"
-jupyter: python3
 ---
+
+## Resultados principales
+
+La cónica asignada al equipo 6, $4x^2 + 4xy + y^2 + \sqrt{5}\,x - 1 = 0$, resultó ser una **parábola** rotada.
+
+- **Clasificación:** el discriminante $B^2 - 4AC = 16 - 16 = 0$ indica una parábola. Como $A \neq C$ y $B \neq 0$, el ángulo sale de $\tan 2\theta = \dfrac{B}{A - C}$, con $\theta = \tfrac12\arctan\tfrac43 \approx 26.57°$.
+- **Forma canónica:** al rotar los ejes y completar el cuadrado obtuvimos $\left(u + \tfrac15\right)^2 = \tfrac15\left(v + \tfrac65\right)$, con vértice, foco, directriz, eje y parámetro $p = \tfrac1{20}$ calculados con SymPy.
+- **Matriz de rotación:** las ecuaciones de rotación vistas en clase son el producto de la matriz de rotación por el vector $(u, v)$. Al girar la forma canónica con NumPy, el error máximo respecto de la parábola original fue del orden de $10^{-15}$ (solo redondeo). Con un ángulo equivocado el error fue de $\approx 6.85$, lo que confirmó nuestra estrategia para el ángulo.
+- **Lugar geométrico:** en 400 puntos de la parábola, la distancia al foco coincidió con la distancia a la directriz con una diferencia del orden de $10^{-15}$.
+- **Monte Carlo:** el área entre la parábola y su lado recto vale exactamente $\tfrac{1}{150}$ ($\tfrac{8p^2}{3}$). Con $N = 100\,000$ puntos y la semilla $2026$ estimamos $0.006649$, con un error relativo de $0.26\%$. El error disminuye como $1/\sqrt{N}$.
+- **Gráfica 3D:** la parábola es la intersección de la superficie $z = F(x, y)$ con el plano $z = 0$, es decir, su curva de nivel $0$.
+
+## Qué aprendimos
+
+- **Lo exacto y lo numérico se complementan.** SymPy nos dio resultados exactos (como $\tfrac{1}{150}$ o $\tfrac{4\sqrt5}{25}$) y NumPy nos permitió comprobarlos en muchos puntos y medir el error.
+- **Un código que corre no siempre es un código correcto.** En `funciones.py` había errores silenciosos, como la fracción invertida en el ángulo. Las pruebas con `assert` y las comprobaciones numéricas fueron las que los detectaron.
+- **Los tipos de datos importan.** En una gráfica, un arreglo de enteros truncó $h$ y $k - p$ y la directriz quedó en un lugar equivocado; con números decimales se corrigió.
+- **Las herramientas pueden interferir entre sí.** La gráfica 3D de Plotly rompía las fórmulas de la página; la resolvimos incrustándola en un iframe.
+- **Trabajar en equipo con Git requiere orden.** Usamos `git pull` antes de trabajar, repartimos las páginas para no pisarnos y cuidamos que `docs/` estuviera actualizado.
+
+## Distribución del trabajo
+
+| Integrante | Contribución |
+|:--|:--|
+| Alonso Robles | [COMPLETAR: por ejemplo, repositorio y sitio en GitHub Pages, `funciones.py` y página de análisis] |
+| Gonzalo Torres | [COMPLETAR] |
+| Emiliano Muñoz | [COMPLETAR] |
+| Alex Roque | [COMPLETAR] |
+
+Todos los integrantes tienen *commits* en el repositorio.
+
+## Uso de inteligencia artificial
+
+Usamos Claude (Anthropic) como apoyo para entender la estructura del proyecto, revisar errores de código y de configuración de Quarto, y organizar las páginas del sitio. Probamos y ejecutamos el código, verificamos los resultados con las comprobaciones de las páginas de análisis y visualización, y revisamos y explicamos con nuestras palabras cada parte para la presentación. [COMPLETAR: ajusten este párrafo para que describa cómo la usó realmente el equipo]
+
+## Referencias
+
+- Coss, E. *Taller de Cómputo*. Proyecto integrador: atlas de cónicas rotadas. <https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/python_proyecto_integrador.html>
+- SymPy Development Team. *SymPy: tutorial introductorio*. <https://docs.sympy.org/latest/tutorials/intro-tutorial/index.html>
+- NumPy. *Documentación de NumPy*. <https://numpy.org/doc/>
+- Matplotlib. *Documentación de Matplotlib*. <https://matplotlib.org/stable/>
+- Plotly. *Plotly para Python*. <https://plotly.com/python/>
+- Quarto. *Crear un sitio web*. <https://quarto.org/docs/websites/>
+- Quarto. *Publicar en GitHub Pages*. <https://quarto.org/docs/publishing/github-pages.html>
+- Wikipedia. *Sección cónica*. <https://es.wikipedia.org/wiki/Secci%C3%B3n_c%C3%B3nica>
